@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
+"""SPARGE INT8 sparse attention backend for XPU (ARK) and ROCm (Composable Kernel)."""
 
 from dataclasses import replace
+from functools import lru_cache
+from types import ModuleType
 from typing import Any
 
 import torch
@@ -21,6 +24,7 @@ from vllm_omni.diffusion.attention.capabilities import (
     PackingMode,
     ParallelStrategy,
 )
+from vllm_omni.platforms import current_omni_platform
 
 logger = init_logger(__name__)
 
@@ -30,6 +34,32 @@ _MISSING_AUTO_ROUND = (
 )
 _SUPPORTED_DTYPES = (torch.float16, torch.bfloat16)
 _SUPPORTED_HEAD_SIZES = (64, 128)
+_SUPPORTED_PLATFORMS = ("xpu", "rocm")
+
+_ROCM_HUB_REPO_ID = "kernels-community/ck-sparge-attn"
+_ROCM_HUB_VERSION = 1
+_ROCM_ARCHS = ("gfx950",)
+_ROCM_HEAD_SIZES = (128,)
+_ROCM_Q_BLOCK_TOKENS = (256,)
+_ROCM_MAX_KV_TOKENS = 65536
+_MISSING_KERNELS = (
+    "SPARGE_ATTN on ROCm loads the Hugging Face Hub kernel "
+    f"{_ROCM_HUB_REPO_ID!r} and requires the `kernels` package. Install it with `pip install kernels`."
+)
+
+
+def _on_rocm() -> bool:
+    """Return whether the current platform is ROCm."""
+    return current_omni_platform.is_rocm()
+
+
+@lru_cache(maxsize=1)
+def _get_rocm_hub_module() -> ModuleType:
+    """Load the Composable Kernel SpargeAttention Hub kernel once per process."""
+    from kernels import get_kernel
+
+    logger.info("Loading %s kernel from HuggingFace Hub...", _ROCM_HUB_REPO_ID)
+    return get_kernel(_ROCM_HUB_REPO_ID, version=_ROCM_HUB_VERSION)
 
 
 if not hasattr(torch.ops.vllm_omni, "sparge_attention"):
@@ -46,6 +76,25 @@ if not hasattr(torch.ops.vllm_omni, "sparge_attention"):
         sparse_q_block_tokens: int,
         sparse_k_block_tokens: int,
     ) -> torch.Tensor:
+        if _on_rocm():
+            output = _get_rocm_hub_module().sparge_sage_attn(
+                query,
+                key,
+                value,
+                is_causal=is_causal,
+                scale=scale,
+                smooth_k=True,
+                simthreshd1=-1.0,
+                topk=topk,
+                pvthreshd=0.0,
+                attention_sink=False,
+                tensor_layout="NHD",
+                q_block_tokens=sparse_q_block_tokens,
+                k_block_tokens=sparse_k_block_tokens,
+                quantize_v=False,
+            )
+            return output.contiguous()
+
         import auto_round_kernel as ark
 
         output = ark.sparge_sage2_attn_meansim_topk_xpu(
@@ -129,10 +178,39 @@ def _validate_sparse_tiling(head_size: int, q_block_tokens: int, q_tile_override
 
 class SpargeAttentionBackend(AttentionBackend):
     accept_output_buffer: bool = True
-    supported_platforms = ("xpu",)
+    supported_platforms = _SUPPORTED_PLATFORMS
 
     @classmethod
     def validate_available(cls) -> None:
+        """Check that the platform's sparse kernel can be loaded.
+
+        Raises:
+            ImportError: If `auto-round-lib` is missing on XPU, or if `kernels` is
+                missing, the GPU is not gfx950, or the Hub kernel fails to load on ROCm.
+        """
+        if _on_rocm():
+            try:
+                import kernels  # noqa: F401
+            except ImportError as exc:
+                raise ImportError(_MISSING_KERNELS) from exc
+            arch = (
+                torch.cuda.get_device_properties(current_omni_platform.get_torch_device()).gcnArchName
+                if torch.cuda.is_available()
+                else ""
+            )
+            if not any(name in arch for name in _ROCM_ARCHS):
+                raise ImportError(
+                    f"SPARGE_ATTN on ROCm is built for {', '.join(_ROCM_ARCHS)} only, "
+                    f"but the current device is {arch or 'unknown'}."
+                )
+            try:
+                _get_rocm_hub_module()
+            except Exception as exc:
+                raise ImportError(
+                    f"SPARGE_ATTN could not load the {_ROCM_HUB_REPO_ID!r} kernel: {exc}. "
+                    f"For a local build set LOCAL_KERNELS={_ROCM_HUB_REPO_ID}=<path>."
+                ) from exc
+            return
         try:
             import auto_round_kernel as ark
         except ImportError as exc:
@@ -142,7 +220,7 @@ class SpargeAttentionBackend(AttentionBackend):
 
     @staticmethod
     def get_supported_head_sizes() -> list[int]:
-        return list(_SUPPORTED_HEAD_SIZES)
+        return list(_ROCM_HEAD_SIZES if _on_rocm() else _SUPPORTED_HEAD_SIZES)
 
     @staticmethod
     def get_name() -> str:
@@ -208,6 +286,14 @@ class SpargeAttentionImpl(AttentionImpl):
         if self.k_block_tokens != 64:
             raise ValueError(f"SPARGE_ATTN requires k_block_tokens=64, got {self.k_block_tokens}.")
         _validate_sparse_tiling(head_size, self.q_block_tokens, self.q_tile_override)
+        if _on_rocm():
+            if head_size not in _ROCM_HEAD_SIZES:
+                raise ValueError(f"SPARGE_ATTN on ROCm supports head sizes {list(_ROCM_HEAD_SIZES)}, got {head_size}.")
+            if self.q_block_tokens not in _ROCM_Q_BLOCK_TOKENS:
+                raise ValueError(
+                    f"SPARGE_ATTN on ROCm supports q_block_tokens {list(_ROCM_Q_BLOCK_TOKENS)}, "
+                    f"got {self.q_block_tokens}."
+                )
 
         known_kwargs = {
             "sparge_topk",
@@ -240,8 +326,9 @@ class SpargeAttentionImpl(AttentionImpl):
                     f"SPARGE_ATTN: does not support dropout (dropout_p={self.dropout})."
                 ),
             )
-        if context.platform != "xpu":
-            return replace(result, support=CapabilityResult.unsupported("SPARGE_ATTN runs on XPU only."))
+        if context.platform not in _SUPPORTED_PLATFORMS:
+            return replace(result, support=CapabilityResult.unsupported("SPARGE_ATTN runs on XPU and ROCm only."))
+        head_sizes = _ROCM_HEAD_SIZES if context.platform == "rocm" else _SUPPORTED_HEAD_SIZES
         if any(tensor.ndim != 4 for tensor in (query, key, value)):
             reason = "Q, K, and V must have rank 4 (batch, sequence, heads, head dimension)."
         elif any(tensor.dtype not in _SUPPORTED_DTYPES for tensor in (query, key, value)):
@@ -252,14 +339,16 @@ class SpargeAttentionImpl(AttentionImpl):
             reason = "Q, K, and V devices must match."
         elif key.shape != value.shape or query.shape[0] != key.shape[0] or query.shape[-1] != key.shape[-1]:
             reason = "K/V shapes, Q/K batch sizes, and Q/K head dimensions must match."
-        elif query.shape[-1] not in _SUPPORTED_HEAD_SIZES:
-            reason = f"head dimension must be one of {list(_SUPPORTED_HEAD_SIZES)}."
+        elif query.shape[-1] not in head_sizes:
+            reason = f"head dimension must be one of {list(head_sizes)}."
         elif key.shape[2] <= 0 or query.shape[2] % key.shape[2]:
             reason = "query heads must be a multiple of KV heads."
         elif any(size == 0 for tensor in (query, key, value) for size in tensor.shape):
             reason = "Q, K, and V dimensions must be nonzero."
         elif self.causal and query.shape[1] != key.shape[1]:
             reason = "causal attention requires equal query and K/V sequence lengths."
+        elif context.platform == "rocm" and key.shape[1] > _ROCM_MAX_KV_TOKENS:
+            reason = f"K/V sequence length must not exceed {_ROCM_MAX_KV_TOKENS} on ROCm."
         else:
             reason = None
         if reason is not None:
@@ -296,18 +385,19 @@ class SpargeAttentionImpl(AttentionImpl):
             return replace(
                 result,
                 support=CapabilityResult.unmigrated(
-                    "SPARGE_ATTN supports dense, non-packed XPU attention; this execution context is not verified."
+                    "SPARGE_ATTN supports dense, non-packed attention; this execution context is not verified."
                 ),
             )
         return replace(result, support=CapabilityResult.supported(), compilation_mode=CompilationMode.CUSTOM_OP)
 
-    def forward_xpu(
+    def _forward(
         self,
         query: torch.Tensor,
         key: torch.Tensor,
         value: torch.Tensor,
-        attn_metadata: AttentionMetadata | None = None,
+        attn_metadata: AttentionMetadata | None,
     ) -> torch.Tensor:
+        """Run the platform's sparse kernel through the shared custom op."""
         _validate_sparge_metadata(attn_metadata)
         if self.dropout != 0.0:
             raise ValueError(f"SPARGE_ATTN: does not support dropout (dropout_p={self.dropout}).")
@@ -322,3 +412,23 @@ class SpargeAttentionImpl(AttentionImpl):
             self.q_block_tokens,
             self.k_block_tokens,
         )
+
+    def forward_xpu(
+        self,
+        query: torch.Tensor,
+        key: torch.Tensor,
+        value: torch.Tensor,
+        attn_metadata: AttentionMetadata | None = None,
+    ) -> torch.Tensor:
+        """Run ARK SPARGE attention on XPU."""
+        return self._forward(query, key, value, attn_metadata)
+
+    def forward_hip(
+        self,
+        query: torch.Tensor,
+        key: torch.Tensor,
+        value: torch.Tensor,
+        attn_metadata: AttentionMetadata | None = None,
+    ) -> torch.Tensor:
+        """Run Composable Kernel SPARGE attention on ROCm."""
+        return self._forward(query, key, value, attn_metadata)

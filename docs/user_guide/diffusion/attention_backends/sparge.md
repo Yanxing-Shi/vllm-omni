@@ -1,11 +1,14 @@
 # SPARGE Attention
 
-`SPARGE_ATTN` is an Intel XPU diffusion attention backend based on the
-training-free sparse attention algorithm from
-[SpargeAttn](https://github.com/thu-ml/SpargeAttn). The backend calls ARK's
-`sparge_sage2_attn_meansim_topk_xpu` operator from
-[auto-round](https://github.com/intel/auto-round), rather than the upstream CUDA
-extension.
+`SPARGE_ATTN` is an Intel XPU and AMD ROCm diffusion attention backend based on
+the training-free sparse attention algorithm from
+[SpargeAttn](https://github.com/thu-ml/SpargeAttn). On XPU the backend calls
+ARK's `sparge_sage2_attn_meansim_topk_xpu` operator from
+[auto-round](https://github.com/intel/auto-round). On ROCm it calls
+`sparge_sage_attn` from the `kernels-community/ck-sparge-attn` Hugging Face Hub
+kernel, built from
+[Composable Kernel](https://github.com/ROCm/rocm-libraries/tree/develop/projects/composablekernel).
+Neither platform uses the upstream CUDA extension.
 
 The original algorithm was introduced in
 [SpargeAttention: Accurate Sparse Attention Accelerating Any Model Inference](https://arxiv.org/abs/2502.18137)
@@ -35,7 +38,7 @@ original design combines two online filters with quantized attention:
    second-stage filter is controlled upstream by `pvthreshd`.
 5. **Quantized execution.** The selected blocks are evaluated with per-block
    INT8 Q/K quantization and SageAttention-style online softmax. V stays in
-   FP16 or BF16 in this XPU integration.
+   FP16 or BF16 in this integration.
 
 ### XPU implementation mapping
 
@@ -56,25 +59,50 @@ but it does not expose every upstream tuning option:
   blocks. This backend exposes its own routing geometry through
   `q_block_tokens` and `k_block_tokens`; defaults are shown below.
 
+### ROCm implementation mapping
+
+The ROCm path uses the same configuration and the same fixed arguments as XPU:
+`smooth_k=True`, `simthreshd1=-1.0`, `attention_sink=False`, the sparse-PV
+filter off, INT8 Q/K and FP16 or BF16 V. The current kernel is compiled for
+`head_dim=128` with `q_block_tokens=256` and `k_block_tokens=64`; `head_dim=64`
+and `q_block_tokens=64` are rejected. `q_tile_override` is validated as on XPU
+and has no effect on ROCm.
+
+On ROCm the kernel is slower than dense attention when most blocks are kept:
+at `B=1, S=32760, H=12, D=128` it is faster below a `topk` of about `0.7`.
+Until the kernel is published on the Hugging Face Hub, point `LOCAL_KERNELS`
+at a local build of
+[ck-sparge-attn](https://github.com/Yanxing-Shi/kernels-community/tree/ck-sparge-attn/ck-sparge-attn):
+`LOCAL_KERNELS=kernels-community/ck-sparge-attn=<path>`.
+
 This is an approximate attention backend. Validate image or video quality
 against `TORCH_SDPA` at the same seed and step count before using it in
 production.
 
 ## Requirements
 
-- Intel XPU with a working PyTorch XPU build and Triton XPU runtime.
-- `auto-round-lib` installed in the same environment as vLLM-Omni.
-- FP16 or BF16 Q/K/V with `head_dim` 64 or 128.
+- Intel XPU with a working PyTorch XPU build and Triton XPU runtime, and
+  `auto-round-lib` installed in the same environment as vLLM-Omni.
+- Or AMD ROCm on a gfx950 GPU (validated on Instinct MI355X) with a PyTorch ROCm build
+  and the `kernels` package.
+- FP16 or BF16 Q/K/V with `head_dim` 64 or 128 on XPU, `head_dim` 128 and at
+  most 65536 K tokens on ROCm.
 - Query heads equal to KV heads, or a positive multiple of KV heads (MHA/GQA).
 - No attention mask, packed variable-length input, paged KV cache, dropout, or
   ring sequence parallelism. Ulysses SP is not yet advertised for
   guaranteed-fullgraph execution.
 
-Install the kernel package:
+Install the XPU kernel package:
 
 ```bash
 pip install auto-round-lib
 python -c "import auto_round_kernel as ark; print(ark.sparge_sage2_attn_meansim_topk_xpu)"
+```
+
+On ROCm install the Hub kernel loader instead:
+
+```bash
+pip install kernels
 ```
 
 Select it globally:
@@ -90,7 +118,7 @@ SPARGE options live in the typed `sparge` block:
 | Field | Default | Meaning |
 | --- | --- | --- |
 | `topk` | `0.5` | Fraction of logical K blocks retained per query block; must be in `(0, 1]`. The measured selected ratio can differ slightly because of routing geometry and boundary blocks. |
-| `q_block_tokens` | `256` for `head_dim=128`, `64` for `head_dim=64` | Query-row granularity used for sparse routing. |
+| `q_block_tokens` | `256` for `head_dim=128`, `64` for `head_dim=64` | Query-row granularity used for sparse routing. ROCm supports `256`. |
 | `k_block_tokens` | `64` | K-block granularity; the current kernel requires `64`. |
 | `q_tile_override` | Derived from `q_block_tokens`; see below | Query prefill tile size. |
 
@@ -144,7 +172,8 @@ all candidate blocks and is useful as a loose kernel and layout sanity check,
 but it is not a bit-exact replacement for dense attention.
 
 The attention-level top-k sweep is available at
-`benchmarks/kernels/bench_sparge_attn.py`. It compares the dense
+`benchmarks/kernels/bench_sparge_attn.py` (`--device xpu:0`, or
+`--device cuda:0` on ROCm). It compares the dense
 `FLASH_ATTN` backend, the dense FlashAttention kernel, and the full SPARGE
 backend for a configurable shape. Its default `B=1, S=32760, H=12, D=128`
 shape matches Wan2.1-VACE 480P self-attention.

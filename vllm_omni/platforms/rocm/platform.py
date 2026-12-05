@@ -102,7 +102,8 @@ class RocmOmniPlatform(OmniPlatform, RocmPlatform):
     ) -> str:
         """Get the diffusion attention backend class path for ROCm platform.
 
-        ROCm supports FLASH_ATTN via the aiter library, and SDPA as fallback.
+        ROCm supports FLASH_ATTN via the aiter library, SPARGE_ATTN via the
+        ck-sparge-attn Hub kernel on gfx950, and SDPA as fallback.
 
         Args:
             selected_backend: User-selected backend name (e.g., "FLASH_ATTN",

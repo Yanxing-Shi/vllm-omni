@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
-r"""Benchmark dense FlashAttention and SPARGE INT8 attention on XPU.
+r"""Benchmark dense FlashAttention and SPARGE INT8 attention on XPU or ROCm.
 
 The default shape matches Wan2.1-VACE 480P self-attention:
 batch 1, sequence length 32760, 12 heads, and head dimension 128 in BF16.
@@ -10,6 +10,8 @@ Example:
     python benchmarks/kernels/bench_sparge_attn.py \
         --device xpu:0 --topks 0.1,0.25,0.5,0.75,1.0 \
         --warmup 2 --iters 5 --rounds 3
+
+On AMD ROCm pass ``--device cuda:0``.
 """
 
 import argparse
@@ -21,6 +23,7 @@ import sys
 import time
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import torch
 
@@ -33,7 +36,7 @@ for candidate in Path(__file__).resolve().parents:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--device", default="xpu:0")
+    parser.add_argument("--device", default="xpu:0", help="xpu:N, or cuda:N on AMD ROCm.")
     parser.add_argument("--dtype", default="bf16", choices=["bf16", "fp16"])
     parser.add_argument("--batch", type=int, default=1)
     parser.add_argument("--seq-len", type=int, default=32760)
@@ -94,29 +97,46 @@ def summarize(samples: list[float]) -> dict[str, float | list[float]]:
     }
 
 
-def measure_once(fn: Callable[[], object], iters: int) -> tuple[float, float]:
-    start_event = torch.xpu.Event(enable_timing=True)
-    end_event = torch.xpu.Event(enable_timing=True)
-    torch.xpu.synchronize()
+class _RocmAccelerator:
+    """The subset of the `torch.xpu` timing and device API the benchmark uses, on ROCm."""
+
+    Event = torch.cuda.Event
+    get_device_name = staticmethod(torch.cuda.get_device_name)
+    synchronize = staticmethod(torch.accelerator.synchronize)
+
+    @staticmethod
+    def set_device(device: torch.device) -> None:
+        torch.accelerator.set_device_index(device.index or 0)
+
+
+def _accelerator(device: torch.device) -> Any:
+    """Return `torch.xpu` or its ROCm equivalent for the device."""
+    return torch.xpu if device.type == "xpu" else _RocmAccelerator
+
+
+def measure_once(fn: Callable[[], object], iters: int, accel: Any) -> tuple[float, float]:
+    start_event = accel.Event(enable_timing=True)
+    end_event = accel.Event(enable_timing=True)
+    accel.synchronize()
     wall_start = time.perf_counter()
     start_event.record()
     for _ in range(iters):
         out = fn()
         del out
     end_event.record()
-    torch.xpu.synchronize()
+    accel.synchronize()
     wall_ms = (time.perf_counter() - wall_start) * 1000.0 / iters
     event_ms = start_event.elapsed_time(end_event) / iters
     return event_ms, wall_ms
 
 
-def run_task(task: dict, *, warmup: int, iters: int) -> dict:
+def run_task(task: dict, *, warmup: int, iters: int, accel: Any) -> dict:
     for _ in range(warmup):
         out = task["fn"]()
         del out
-    torch.xpu.synchronize()
+    accel.synchronize()
 
-    event_ms, wall_ms = measure_once(task["fn"], iters)
+    event_ms, wall_ms = measure_once(task["fn"], iters, accel)
     print(
         f"  {task['name']}: event={event_ms:.3f} ms wall={wall_ms:.3f} ms",
         flush=True,
@@ -130,41 +150,52 @@ def run_task(task: dict, *, warmup: int, iters: int) -> dict:
 
 def main() -> None:
     args = parse_args()
-    if not hasattr(torch, "xpu") or not torch.xpu.is_available():
-        raise RuntimeError("XPU is not available")
-
     device = torch.device(args.device)
-    if device.type != "xpu":
-        raise RuntimeError(f"--device must select an XPU device, got {device}")
+    if device.type not in ("xpu", "cuda"):
+        raise RuntimeError(f"--device must select an XPU or ROCm (cuda) device, got {device}")
+    on_xpu = device.type == "xpu"
+    if on_xpu and not (hasattr(torch, "xpu") and torch.xpu.is_available()):
+        raise RuntimeError("XPU is not available")
+    if not on_xpu and not (torch.cuda.is_available() and torch.version.hip is not None):
+        raise RuntimeError("ROCm is not available")
+    accel = _accelerator(device)
 
-    try:
-        import auto_round_kernel as ark
-    except ImportError as exc:
-        raise RuntimeError(
-            "SPARGE attention requires auto-round-lib with the ARK XPU sparse attention kernel. "
-            "Install it with `pip install auto-round-lib`."
-        ) from exc
-
+    from vllm_omni.diffusion.attention.backends import sparge_attn
     from vllm_omni.diffusion.attention.backends.flash_attn import FlashAttentionImpl
-    from vllm_omni.diffusion.attention.backends.sparge_attn import SpargeAttentionImpl
+    from vllm_omni.diffusion.attention.backends.sparge_attn import SpargeAttentionBackend, SpargeAttentionImpl
     from vllm_omni.diffusion.attention.backends.utils.fa import flash_attn_varlen_func
 
-    if flash_attn_varlen_func is None:
-        raise RuntimeError("The vLLM XPU FlashAttention varlen kernel is unavailable")
+    if on_xpu:
+        try:
+            import auto_round_kernel as ark
+        except ImportError as exc:
+            raise RuntimeError(
+                "SPARGE attention requires auto-round-lib with the ARK XPU sparse attention kernel. "
+                "Install it with `pip install auto-round-lib`."
+            ) from exc
+        if flash_attn_varlen_func is None:
+            raise RuntimeError("The vLLM XPU FlashAttention varlen kernel is unavailable")
+    else:
+        try:
+            SpargeAttentionBackend.validate_available()
+        except ImportError as exc:
+            raise RuntimeError(str(exc)) from exc
+        hub_kernel = sparge_attn._get_rocm_hub_module()
 
     q_block_tokens, k_block_tokens, q_tile_override = _resolve_tiling(args)
     dtype = _resolve_dtype(args.dtype)
     topks = args.topk_values
 
-    torch.xpu.set_device(device)
+    accel.set_device(device)
     torch.manual_seed(args.seed)
-    torch.xpu.manual_seed(args.seed)
+    if on_xpu:
+        torch.xpu.manual_seed(args.seed)
     random.seed(args.seed)
 
     shape = (args.batch, args.seq_len, args.num_heads, args.head_dim)
     scale = args.head_dim**-0.5
     print(f"Host: {platform.node()}", flush=True)
-    print(f"GPU: {torch.xpu.get_device_name(device)}", flush=True)
+    print(f"GPU: {accel.get_device_name(device)}", flush=True)
     print(f"Torch: {torch.__version__}", flush=True)
     print(f"Shape (B,S,H,D): {shape}", flush=True)
     print(f"Dtype: {args.dtype}", flush=True)
@@ -182,7 +213,7 @@ def main() -> None:
     q = q.contiguous()
     k = k.contiguous()
     v = v.contiguous()
-    torch.xpu.synchronize()
+    accel.synchronize()
 
     dense_impl = FlashAttentionImpl(
         num_heads=args.num_heads,
@@ -203,7 +234,7 @@ def main() -> None:
     )
 
     def dense_backend():
-        return dense_impl.forward_xpu(q, k, v, None)
+        return dense_impl.forward(q, k, v, None)
 
     def dense_kernel():
         return flash_attn_varlen_func(
@@ -233,27 +264,53 @@ def main() -> None:
                 "sparge_k_block_tokens": k_block_tokens,
             },
         )
-        out, _, metadata = ark.sparge_sage2_attn_meansim_topk_xpu(
-            q,
-            k,
-            v,
-            is_causal=False,
-            scale=scale,
-            smooth_k=True,
-            simthreshd1=-1.0,
-            topk=topk,
-            attention_sink=False,
-            tensor_layout="NHD",
-            q_tile_override=q_tile_override,
-            sparse_q_block_tokens=q_block_tokens,
-            sparse_k_block_tokens=k_block_tokens,
-            return_sparsity=True,
-            return_metadata=True,
-        )
-        torch.xpu.synchronize()
-        stats = dict(metadata["stats"])
+        if on_xpu:
+            out, _, metadata = ark.sparge_sage2_attn_meansim_topk_xpu(
+                q,
+                k,
+                v,
+                is_causal=False,
+                scale=scale,
+                smooth_k=True,
+                simthreshd1=-1.0,
+                topk=topk,
+                attention_sink=False,
+                tensor_layout="NHD",
+                q_tile_override=q_tile_override,
+                sparse_q_block_tokens=q_block_tokens,
+                sparse_k_block_tokens=k_block_tokens,
+                return_sparsity=True,
+                return_metadata=True,
+            )
+            stats = dict(metadata["stats"])
+            del metadata
+        else:
+            out, sparsity = hub_kernel.sparge_sage_attn(
+                q,
+                k,
+                v,
+                is_causal=False,
+                scale=scale,
+                smooth_k=True,
+                simthreshd1=-1.0,
+                topk=topk,
+                pvthreshd=0.0,
+                attention_sink=False,
+                tensor_layout="NHD",
+                q_block_tokens=q_block_tokens,
+                k_block_tokens=k_block_tokens,
+                quantize_v=False,
+                return_sparsity=True,
+            )
+            sparsity = float(sparsity)
+            stats = {
+                "selected_ratio": 1.0 - sparsity,
+                "sparsity_ratio": sparsity,
+                "selected_blocks_per_row": (1.0 - sparsity) * -(-args.seq_len // k_block_tokens),
+            }
+        accel.synchronize()
         sparse_metadata[topk] = stats
-        del out, metadata
+        del out
         print(
             f"topk={topk:g}: selected={stats['selected_ratio']:.6f}, blocks/row={stats['selected_blocks_per_row']:.3f}",
             flush=True,
@@ -268,17 +325,22 @@ def main() -> None:
             "fn": dense_backend,
             "metadata": {"mode": "dense_flash_backend", "topk": 1.0, "selected_ratio": 1.0},
         },
-        {
-            "name": "dense_flash_kernel",
-            "fn": dense_kernel,
-            "metadata": {"mode": "dense_flash_kernel", "topk": 1.0, "selected_ratio": 1.0},
-        },
     ]
+    if flash_attn_varlen_func is not None:
+        tasks.append(
+            {
+                "name": "dense_flash_kernel",
+                "fn": dense_kernel,
+                "metadata": {"mode": "dense_flash_kernel", "topk": 1.0, "selected_ratio": 1.0},
+            }
+        )
+    else:
+        print("FlashAttention varlen kernel is unavailable; skipping dense_flash_kernel", flush=True)
     for topk in topks:
         impl = sparse_impls[topk]
 
         def sparse_backend(impl=impl):
-            return impl.forward_xpu(q, k, v, None)
+            return impl.forward(q, k, v, None)
 
         tasks.append(
             {
@@ -302,7 +364,9 @@ def main() -> None:
             print(f"Round {round_index + 1}/{args.rounds}", flush=True)
             for task in order:
                 print(f"Benchmarking {task['name']}", flush=True)
-                results.setdefault(task["name"], []).append(run_task(task, warmup=args.warmup, iters=args.iters))
+                results.setdefault(task["name"], []).append(
+                    run_task(task, warmup=args.warmup, iters=args.iters, accel=accel)
+                )
 
     summarized = {}
     for name, rounds_data in results.items():
@@ -334,7 +398,7 @@ def main() -> None:
 
     payload = {
         "host": platform.node(),
-        "gpu": torch.xpu.get_device_name(device),
+        "gpu": accel.get_device_name(device),
         "torch": torch.__version__,
         "device": str(device),
         "dtype": args.dtype,
@@ -384,6 +448,8 @@ def main() -> None:
         flush=True,
     )
     for name in ["dense_flash_backend", "dense_flash_kernel"] + [f"sparge_topk_{topk:g}" for topk in topks]:
+        if name not in summarized:
+            continue
         row = summarized[name]
         print(
             f"{row['mode']:26s} {row['topk']:6.3f} {row['selected_ratio']:9.5f} "

@@ -2473,7 +2473,7 @@ class AttnQuantSpec:
 
 @dataclass
 class SpargeAttnSpec:
-    """Typed controls for SPARGE INT8 sparse attention on XPU.
+    """Typed controls for SPARGE INT8 sparse attention on XPU and ROCm.
 
     ``topk`` is the fraction of logical K blocks retained per query block.
     ``q_block_tokens``, ``k_block_tokens``, and ``q_tile_override`` tune the
