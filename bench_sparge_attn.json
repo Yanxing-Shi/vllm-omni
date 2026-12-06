@@ -1,0 +1,135 @@
+{
+  "host": "redacted",
+  "gpu": "AMD Instinct MI355X",
+  "torch": "2.13.0+rocm10.0.0",
+  "device": "cuda:0",
+  "dtype": "bf16",
+  "layout": "NHD",
+  "shape": {
+    "batch": 1,
+    "seq_len": 32760,
+    "num_heads": 12,
+    "head_dim": 128
+  },
+  "benchmark": {
+    "eager": true,
+    "warmup": 5,
+    "iters": 20,
+    "rounds": 3,
+    "seed": 0,
+    "dense_metadata": "one varlen segment per batch",
+    "sparge_tiling": {
+      "q_tile_override": 256,
+      "sparse_q_block_tokens": 256,
+      "sparse_k_block_tokens": 64,
+      "smooth_k": true,
+      "simthreshd1": -1.0,
+      "attention_sink": false
+    }
+  },
+  "arithmetic": {
+    "flops_per_call": 6593848934400.0,
+    "formula": "4 * B * H * Sq * Sk * D",
+    "note": "Dense is FP16/BF16 FlashAttention. SPARGE uses INT8 QK and BF16/FP16 PV and softmax; executed TOPS scales dense-equivalent work by the measured selected-block ratio and includes SPARGE preprocessing in latency."
+  },
+  "results": {
+    "sparge_topk_0.5": {
+      "mode": "sparge_full_backend",
+      "topk": 0.5,
+      "selected_ratio": 0.5,
+      "sparsity_ratio": 0.5,
+      "selected_blocks_per_row": 256.0,
+      "event_ms": 4.736498260498047,
+      "event_min_ms": 4.709064483642578,
+      "event_max_ms": 4.741736602783203,
+      "wall_ms": 4.737690297770314,
+      "dense_equiv_tops": 1392.1358294147565,
+      "executed_tops": 696.0679147073782,
+      "speedup_vs_dense_backend": 1.3975081114193222
+    },
+    "sparge_topk_0.1": {
+      "mode": "sparge_full_backend",
+      "topk": 0.1,
+      "selected_ratio": 0.099609375,
+      "sparsity_ratio": 0.900390625,
+      "selected_blocks_per_row": 51.0,
+      "event_ms": 1.3083799362182618,
+      "event_min_ms": 1.3079799652099608,
+      "event_max_ms": 1.3095979690551758,
+      "wall_ms": 1.309620900428854,
+      "dense_equiv_tops": 5039.7050213555285,
+      "executed_tops": 502.0018673615858,
+      "speedup_vs_dense_backend": 5.059153351053307
+    },
+    "dense_flash_kernel": {
+      "mode": "dense_flash_kernel",
+      "topk": 1.0,
+      "selected_ratio": 1.0,
+      "sparsity_ratio": null,
+      "selected_blocks_per_row": null,
+      "event_ms": 6.622956085205078,
+      "event_min_ms": 6.619868469238281,
+      "event_max_ms": 6.624126434326172,
+      "wall_ms": 6.62456534919329,
+      "dense_equiv_tops": 995.6051119121717,
+      "executed_tops": 995.6051119121717,
+      "speedup_vs_dense_backend": 0.9994471733787084
+    },
+    "dense_flash_backend": {
+      "mode": "dense_flash_backend",
+      "topk": 1.0,
+      "selected_ratio": 1.0,
+      "sparsity_ratio": null,
+      "selected_blocks_per_row": null,
+      "event_ms": 6.619294738769531,
+      "event_min_ms": 6.606930541992187,
+      "event_max_ms": 6.622884368896484,
+      "wall_ms": 6.620549398940057,
+      "dense_equiv_tops": 996.1558133647541,
+      "executed_tops": 996.1558133647541,
+      "speedup_vs_dense_backend": 1.0
+    },
+    "sparge_topk_0.75": {
+      "mode": "sparge_full_backend",
+      "topk": 0.75,
+      "selected_ratio": 0.75,
+      "sparsity_ratio": 0.25,
+      "selected_blocks_per_row": 384.0,
+      "event_ms": 6.857644653320312,
+      "event_min_ms": 6.850144958496093,
+      "event_max_ms": 6.870127105712891,
+      "wall_ms": 6.858960702084005,
+      "dense_equiv_tops": 961.5326059811821,
+      "executed_tops": 721.1494544858865,
+      "speedup_vs_dense_backend": 0.9652431809170255
+    },
+    "sparge_topk_0.25": {
+      "mode": "sparge_full_backend",
+      "topk": 0.25,
+      "selected_ratio": 0.25,
+      "sparsity_ratio": 0.75,
+      "selected_blocks_per_row": 128.0,
+      "event_ms": 2.596221923828125,
+      "event_min_ms": 2.593489646911621,
+      "event_max_ms": 2.6031816482543944,
+      "wall_ms": 2.598214501631446,
+      "dense_equiv_tops": 2539.7863233037415,
+      "executed_tops": 634.9465808259354,
+      "speedup_vs_dense_backend": 2.549587413162813
+    },
+    "sparge_topk_1": {
+      "mode": "sparge_full_backend",
+      "topk": 1.0,
+      "selected_ratio": 1.0,
+      "sparsity_ratio": 0.0,
+      "selected_blocks_per_row": 512.0,
+      "event_ms": 8.957149505615234,
+      "event_min_ms": 8.933370208740234,
+      "event_max_ms": 8.96712417602539,
+      "wall_ms": 8.9582838001661,
+      "dense_equiv_tops": 736.1548370121899,
+      "executed_tops": 736.1548370121899,
+      "speedup_vs_dense_backend": 0.7389956743068649
+    }
+  }
+}
