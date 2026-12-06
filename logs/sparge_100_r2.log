@@ -1,4 +1,4 @@
-vllm-omni commit: e53d7de1a4e7d11ecc489f1df3dde462923e1c27
+vllm-omni commit: ba2b36dc81793658702a739db765cac4548aa071
 HIP_VISIBLE_DEVICES=4
 attention config: {"per_role":{"self":{"backend":"SPARGE_ATTN","sparge":{"topk":1.0}},"cross":{"backend":"TORCH_SDPA"}}}
 /home/user/vllm-omni/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
@@ -11,20 +11,21 @@ Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vl
 Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
 [aiter] import [module_aiter_core] under /usr/local/lib/python3.12/dist-packages/aiter/jit/module_aiter_core.so
 FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
-[W1206 04:16:40.034743881 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:48055 (errno: 97 - Address family not supported by protocol).
-[W1206 04:16:40.036304224 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:48055 (errno: 97 - Address family not supported by protocol).
-[W1206 04:16:40.038617478 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:48055 (errno: 97 - Address family not supported by protocol).
-Loading weights:   0%|          | 0/242 [00:00<?, ?it/s]W1206 04:16:41.803986  229580 queue_controller.cpp:170] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 1284032096 (priority and CU-mask from the descriptor are not preserved)
-Loading weights:   3%|▎         | 8/242 [00:00<00:03, 70.29it/s]Loading weights:  10%|█         | 25/242 [00:00<00:01, 123.20it/s]Loading weights:  16%|█▌        | 38/242 [00:00<00:01, 125.30it/s]Loading weights:  24%|██▎       | 57/242 [00:00<00:01, 144.80it/s]Loading weights:  31%|███       | 75/242 [00:00<00:01, 156.26it/s]Loading weights:  38%|███▊      | 91/242 [00:00<00:00, 152.31it/s]Loading weights:  45%|████▍     | 108/242 [00:00<00:00, 147.29it/s]Loading weights:  52%|█████▏    | 127/242 [00:00<00:00, 155.73it/s]Loading weights:  59%|█████▉    | 143/242 [00:00<00:00, 153.85it/s]Loading weights:  66%|██████▌   | 159/242 [00:01<00:00, 148.96it/s]Loading weights:  73%|███████▎  | 177/242 [00:01<00:00, 151.08it/s]Loading weights:  80%|███████▉  | 193/242 [00:01<00:00, 141.18it/s]Loading weights:  86%|████████▌ | 208/242 [00:01<00:00, 134.40it/s]Loading weights:  92%|█████████▏| 223/242 [00:01<00:00, 138.40it/s]Loading weights:  98%|█████████▊| 238/242 [00:01<00:00, 136.43it/s]Loading weights: 100%|██████████| 242/242 [00:02<00:00, 114.67it/s]
+[W1206 04:38:34.725783877 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:50839 (errno: 97 - Address family not supported by protocol).
+[W1206 04:38:34.728218873 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:50839 (errno: 97 - Address family not supported by protocol).
+[W1206 04:38:34.728932626 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:50839 (errno: 97 - Address family not supported by protocol).
+Loading weights:   0%|          | 0/242 [00:00<?, ?it/s]W1206 04:38:35.352880  270449 queue_controller.cpp:170] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 393834464 (priority and CU-mask from the descriptor are not preserved)
+Loading weights:   4%|▎         | 9/242 [00:00<00:02, 81.78it/s]Loading weights:  11%|█         | 27/242 [00:00<00:01, 128.09it/s]Loading weights:  20%|█▉        | 48/242 [00:00<00:01, 162.75it/s]Loading weights:  28%|██▊       | 68/242 [00:00<00:01, 171.94it/s]Loading weights:  36%|███▌      | 87/242 [00:00<00:00, 176.65it/s]Loading weights:  44%|████▍     | 107/242 [00:00<00:00, 177.81it/s]Loading weights:  52%|█████▏    | 125/242 [00:00<00:00, 172.08it/s]Loading weights:  59%|█████▉    | 143/242 [00:00<00:00, 172.54it/s]Loading weights:  67%|██████▋   | 162/242 [00:00<00:00, 176.16it/s]Loading weights:  74%|███████▍  | 180/242 [00:01<00:00, 170.98it/s]Loading weights:  82%|████████▏ | 198/242 [00:01<00:00, 170.36it/s]Loading weights:  90%|████████▉ | 217/242 [00:01<00:00, 170.37it/s]Loading weights:  98%|█████████▊| 237/242 [00:01<00:00, 177.17it/s]Loading weights: 100%|██████████| 242/242 [00:01<00:00, 142.42it/s]
 Pipeline declares 'transformer_2' as offloadable but the attribute does not exist or is None
 Multi-thread loading shards:   0% Completed | 0/2 [00:00<?, ?it/s]
-Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  3.54it/s]
-Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  3.54it/s]
+Multi-thread loading shards:  50% Completed | 1/2 [00:00<00:00,  2.04it/s]
+Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  3.36it/s]
+Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  3.06it/s]
 
 Pipeline declares 'transformer_2' as offloadable but the attribute does not exist or is None
 NVML init failed, will use profiling fallback: NVML Shared Library Not Found
 boundary_ratio is required for T2V generation. using default value 0.875
-  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:04<00:04,  4.12s/it]100%|██████████| 2/2 [00:04<00:00,  2.07s/it]
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:03<00:03,  3.98s/it]100%|██████████| 2/2 [00:04<00:00,  2.00s/it]
 
 ============================================================
 Generation Configuration:
@@ -41,54 +42,54 @@ Generation Configuration:
   2%|▏         | 1/50 [00:00<00:36,  1.35it/s][A
   4%|▍         | 2/50 [00:01<00:35,  1.35it/s][A
   6%|▌         | 3/50 [00:02<00:36,  1.30it/s][A
-  8%|▊         | 4/50 [00:03<00:35,  1.31it/s][A
- 10%|█         | 5/50 [00:03<00:34,  1.32it/s][A
+  8%|▊         | 4/50 [00:03<00:34,  1.32it/s][A
+ 10%|█         | 5/50 [00:03<00:33,  1.33it/s][A
  12%|█▏        | 6/50 [00:04<00:33,  1.33it/s][A
  14%|█▍        | 7/50 [00:05<00:32,  1.33it/s][A
  16%|█▌        | 8/50 [00:06<00:31,  1.33it/s][A
- 18%|█▊        | 9/50 [00:06<00:31,  1.29it/s][A
- 20%|██        | 10/50 [00:07<00:31,  1.27it/s][A
- 22%|██▏       | 11/50 [00:08<00:30,  1.26it/s][A
- 24%|██▍       | 12/50 [00:09<00:30,  1.23it/s][A
- 26%|██▌       | 13/50 [00:10<00:30,  1.21it/s][A
- 28%|██▊       | 14/50 [00:11<00:29,  1.20it/s][A
- 30%|███       | 15/50 [00:11<00:29,  1.18it/s][A
- 32%|███▏      | 16/50 [00:12<00:28,  1.17it/s][A
- 34%|███▍      | 17/50 [00:13<00:28,  1.17it/s][A
- 36%|███▌      | 18/50 [00:14<00:27,  1.17it/s][A
- 38%|███▊      | 19/50 [00:15<00:26,  1.16it/s][A
- 40%|████      | 20/50 [00:16<00:25,  1.16it/s][A
- 42%|████▏     | 21/50 [00:17<00:24,  1.16it/s][A
- 44%|████▍     | 22/50 [00:17<00:24,  1.16it/s][A
- 46%|████▌     | 23/50 [00:18<00:23,  1.16it/s][A
- 48%|████▊     | 24/50 [00:19<00:21,  1.20it/s][A
- 50%|█████     | 25/50 [00:20<00:20,  1.24it/s][A
- 52%|█████▏    | 26/50 [00:21<00:19,  1.26it/s][A
- 54%|█████▍    | 27/50 [00:21<00:18,  1.27it/s][A
- 56%|█████▌    | 28/50 [00:22<00:17,  1.28it/s][A
- 58%|█████▊    | 29/50 [00:23<00:16,  1.30it/s][A
- 60%|██████    | 30/50 [00:24<00:15,  1.31it/s][A
- 62%|██████▏   | 31/50 [00:24<00:14,  1.31it/s][A
- 64%|██████▍   | 32/50 [00:25<00:13,  1.31it/s][A
- 66%|██████▌   | 33/50 [00:26<00:12,  1.32it/s][A
- 68%|██████▊   | 34/50 [00:27<00:12,  1.32it/s][A
- 70%|███████   | 35/50 [00:27<00:11,  1.32it/s][A
- 72%|███████▏  | 36/50 [00:28<00:10,  1.33it/s][A
- 74%|███████▍  | 37/50 [00:29<00:09,  1.33it/s][A
- 76%|███████▌  | 38/50 [00:30<00:09,  1.28it/s][A
- 78%|███████▊  | 39/50 [00:31<00:08,  1.27it/s][A
- 80%|████████  | 40/50 [00:31<00:07,  1.26it/s][A
- 82%|████████▏ | 41/50 [00:32<00:07,  1.24it/s][A
- 84%|████████▍ | 42/50 [00:33<00:06,  1.22it/s][A
- 86%|████████▌ | 43/50 [00:34<00:05,  1.21it/s][A
- 88%|████████▊ | 44/50 [00:35<00:05,  1.19it/s][A
- 90%|█████████ | 45/50 [00:36<00:04,  1.18it/s][A
- 92%|█████████▏| 46/50 [00:36<00:03,  1.17it/s][A
- 94%|█████████▍| 47/50 [00:37<00:02,  1.17it/s][A
- 96%|█████████▌| 48/50 [00:38<00:01,  1.17it/s][A
- 98%|█████████▊| 49/50 [00:39<00:00,  1.16it/s][A
-100%|██████████| 50/50 [00:40<00:00,  1.16it/s][A100%|██████████| 50/50 [00:40<00:00,  1.24it/s]
-Processed prompts: 100%|██████████| 1/1 [00:42<00:00, 42.37s/it]Processed prompts: 100%|██████████| 1/1 [00:42<00:00, 42.37s/it]
-Total generation time: 42.3700 seconds (42369.95 ms)
+ 18%|█▊        | 9/50 [00:06<00:30,  1.33it/s][A
+ 20%|██        | 10/50 [00:07<00:29,  1.33it/s][A
+ 22%|██▏       | 11/50 [00:08<00:29,  1.33it/s][A
+ 24%|██▍       | 12/50 [00:09<00:28,  1.33it/s][A
+ 26%|██▌       | 13/50 [00:09<00:27,  1.33it/s][A
+ 28%|██▊       | 14/50 [00:10<00:26,  1.33it/s][A
+ 30%|███       | 15/50 [00:11<00:26,  1.33it/s][A
+ 32%|███▏      | 16/50 [00:12<00:25,  1.33it/s][A
+ 34%|███▍      | 17/50 [00:12<00:24,  1.33it/s][A
+ 36%|███▌      | 18/50 [00:13<00:23,  1.33it/s][A
+ 38%|███▊      | 19/50 [00:14<00:23,  1.33it/s][A
+ 40%|████      | 20/50 [00:15<00:22,  1.34it/s][A
+ 42%|████▏     | 21/50 [00:15<00:21,  1.34it/s][A
+ 44%|████▍     | 22/50 [00:16<00:20,  1.34it/s][A
+ 46%|████▌     | 23/50 [00:17<00:20,  1.34it/s][A
+ 48%|████▊     | 24/50 [00:17<00:19,  1.34it/s][A
+ 50%|█████     | 25/50 [00:18<00:18,  1.34it/s][A
+ 52%|█████▏    | 26/50 [00:19<00:17,  1.34it/s][A
+ 54%|█████▍    | 27/50 [00:20<00:17,  1.34it/s][A
+ 56%|█████▌    | 28/50 [00:20<00:16,  1.34it/s][A
+ 58%|█████▊    | 29/50 [00:21<00:15,  1.34it/s][A
+ 60%|██████    | 30/50 [00:22<00:14,  1.34it/s][A
+ 62%|██████▏   | 31/50 [00:23<00:14,  1.34it/s][A
+ 64%|██████▍   | 32/50 [00:23<00:13,  1.34it/s][A
+ 66%|██████▌   | 33/50 [00:24<00:12,  1.34it/s][A
+ 68%|██████▊   | 34/50 [00:25<00:11,  1.34it/s][A
+ 70%|███████   | 35/50 [00:26<00:11,  1.34it/s][A
+ 72%|███████▏  | 36/50 [00:26<00:10,  1.34it/s][A
+ 74%|███████▍  | 37/50 [00:27<00:09,  1.34it/s][A
+ 76%|███████▌  | 38/50 [00:28<00:08,  1.34it/s][A
+ 78%|███████▊  | 39/50 [00:29<00:08,  1.34it/s][A
+ 80%|████████  | 40/50 [00:29<00:07,  1.34it/s][A
+ 82%|████████▏ | 41/50 [00:30<00:06,  1.34it/s][A
+ 84%|████████▍ | 42/50 [00:31<00:05,  1.34it/s][A
+ 86%|████████▌ | 43/50 [00:32<00:05,  1.34it/s][A
+ 88%|████████▊ | 44/50 [00:32<00:04,  1.34it/s][A
+ 90%|█████████ | 45/50 [00:33<00:03,  1.34it/s][A
+ 92%|█████████▏| 46/50 [00:34<00:02,  1.34it/s][A
+ 94%|█████████▍| 47/50 [00:35<00:02,  1.34it/s][A
+ 96%|█████████▌| 48/50 [00:35<00:01,  1.34it/s][A
+ 98%|█████████▊| 49/50 [00:36<00:00,  1.34it/s][A
+100%|██████████| 50/50 [00:37<00:00,  1.34it/s][A100%|██████████| 50/50 [00:37<00:00,  1.34it/s]
+Processed prompts: 100%|██████████| 1/1 [00:38<00:00, 38.79s/it]Processed prompts: 100%|██████████| 1/1 [00:38<00:00, 38.79s/it]
+Total generation time: 38.7914 seconds (38791.41 ms)
 Worker peak GPU memory (reserved): 21234.00 MiB (20.74 GiB)
 Saved generated video to sparge_100_r2.mp4

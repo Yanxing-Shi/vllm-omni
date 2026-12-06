@@ -1,10 +1,10 @@
 # Evidence for the SPARGE_ATTN ROCm path
 
 Generated output, not ground truth. All files were produced on one AMD Instinct MI355X (gfx950) of a shared
-8-GPU machine at vllm-omni commit `e53d7de1a4e7d11ecc489f1df3dde462923e1c27`.
+8-GPU machine at vllm-omni commit `ba2b36dc81793658702a739db765cac4548aa071`.
 
-- `*_r1.mp4`, `*_r2.mp4`: Wan2.1-T2V-1.3B-Diffusers, prompt "A serene lakeside sunrise with mist over the water.",
-  480x832, 81 frames, 50 steps, seed 42, two runs per attention config: `default` (no attention config), `sdpa`
+- `*_r1.mp4`, `*_r2.mp4`: `Wan-AI/Wan2.1-T2V-1.3B-Diffusers` (revision `0fad780a534b6463e45facd96134c9f345acfa5b`), prompt "A serene lakeside sunrise with mist over the water.",
+  480x832, 81 frames at 24 fps (3.375 s), 50 steps, seed 42, two runs per attention config: `default` (no attention config), `sdpa`
   (`TORCH_SDPA`), `sparge_100` / `sparge_050` / `sparge_025` (self-attention on `SPARGE_ATTN` with top-k
   1.0 / 0.5 / 0.25, cross-attention on `TORCH_SDPA`). `md5.txt` lists their checksums.
 - `grid.png`: frames 0 / 40 / 80 of `sdpa_r1`, `sparge_100_r1`, `sparge_050_r1`, `sparge_025_r1`, one row each,
