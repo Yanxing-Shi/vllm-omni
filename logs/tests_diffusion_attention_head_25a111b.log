@@ -6,7 +6,7 @@
 ...............................................ssssss................... [ 21%]
 .............................................................sss........ [ 24%]
 ....sssss.ssssssssssssssssss.ssssssssssssssssssssssssssssssssss..sssssss [ 28%]
-ssssssssss....................................ssssssssssssssssssssssssss [ 32%]
+ssssssssss....................................ssssssssssssssssssssssssss [ 31%]
 ss........................FF.....................ssssssF................ [ 35%]
 ........................sFFFFF.......................................... [ 39%]
 .......................ssssssssssFFFFFFFF............................... [ 42%]
@@ -15,7 +15,7 @@ FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 49%]
 FFFFFFFFFFFFFFFFFFFFFFFFFFss..............s.s.....s...............ssssss [ 53%]
 s........................................................sssss.......... [ 56%]
 FFFFFF.................................................................. [ 60%]
-........................................................................ [ 64%]
+........................................................................ [ 63%]
 .............ss................................sssssssssss..ssssssssssss [ 67%]
 sssss......................s............FFFFFF.......................... [ 71%]
 .........................sssss.......................................... [ 74%]
@@ -23,10 +23,10 @@ sssss......................s............FFFFFF.......................... [ 71%]
 s....................................................................... [ 81%]
 ........................................................................ [ 85%]
 ........................................................................ [ 88%]
-...........................F...F.....sssssssss.ss....................... [ 92%]
-........................................................................ [ 96%]
-.....................................sssssssssssFsss.................... [ 99%]
-.........                                                                [100%]
+.............................F...F.....sssssssss.ss..................... [ 92%]
+........................................................................ [ 95%]
+.......................................sssssssssssFsss.................. [ 99%]
+...........                                                              [100%]
 =================================== FAILURES ===================================
 _______________ test_cudnn_piecewise_matches_dense_on_device[1] ________________
 
@@ -58,7 +58,7 @@ vllm_omni/diffusion/attention/backends/cudnn_attn.py:136: in _piecewise_attentio
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.cudnn_attn.CuDNNAttentionImpl object at 0x75cdfb1eb3b0>
+self = <vllm_omni.diffusion.attention.backends.cudnn_attn.CuDNNAttentionImpl object at 0x74cafb318950>
 query = tensor([[[[ 0.1943,  2.1562, -0.1719,  ..., -1.2109, -0.2441, -0.6797],
           [-1.9375,  1.1016,  0.0250,  ..., -0...         [ 0.9336, -0.1396, -1.4375,  ...,  1.4531, -2.7656, -0.8945]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -147,7 +147,7 @@ vllm_omni/diffusion/attention/backends/cudnn_attn.py:136: in _piecewise_attentio
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.cudnn_attn.CuDNNAttentionImpl object at 0x75cdfb221b20>
+self = <vllm_omni.diffusion.attention.backends.cudnn_attn.CuDNNAttentionImpl object at 0x74cafb235df0>
 query = tensor([[[[ 0.1943,  2.1562, -0.1719,  ..., -1.2109, -0.2441, -0.6797],
           [-1.9375,  1.1016,  0.0250,  ..., -0...         [-0.4160,  0.4160,  0.1260,  ...,  0.0830, -0.9805, -0.2969]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -208,7 +208,7 @@ vllm_omni/diffusion/attention/backends/cudnn_attn.py:166: RuntimeError
 --- Running test: test_cudnn_piecewise_matches_dense_on_device[2]
 __________________ test_bundled_fa4_ring_native_p2p_fullgraph __________________
 
-tmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-8/test_bundled_fa4_ring_native_p0')
+tmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-9/test_bundled_fa4_ring_native_p0')
 
     @hardware_test(res={"cuda": "B200"}, num_cards=4)
     def test_bundled_fa4_ring_native_p2p_fullgraph(tmp_path):
@@ -224,7 +224,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
               ^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <torch.multiprocessing.spawn.ProcessContext object at 0x75cdbb598a70>
+self = <torch.multiprocessing.spawn.ProcessContext object at 0x74cafb234500>
 timeout = None, grace_period = None
 
     def join(self, timeout: float | None = None, grace_period: float | None = None):
@@ -323,7 +323,7 @@ timeout = None, grace_period = None
 >       raise ProcessRaisedException(msg, error_index, failed_process.pid)
 E       torch.multiprocessing.spawn.ProcessRaisedException: 
 E       
-E       -- Process 1 terminated with the following error:
+E       -- Process 2 terminated with the following error:
 E       Traceback (most recent call last):
 E         File "/usr/local/lib/python3.12/dist-packages/torch/multiprocessing/spawn.py", line 87, in _wrap
 E           fn(i, *args)
@@ -435,13 +435,13 @@ This call originates from:
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
   torch._dynamo.utils.warn_once(msg)
-W1206 04:31:42.868000 242350 torch/multiprocessing/spawn.py:165] Terminating process 243666 via signal SIGTERM
-W1206 04:31:42.873000 242350 torch/multiprocessing/spawn.py:165] Terminating process 243668 via signal SIGTERM
-W1206 04:31:42.873000 242350 torch/multiprocessing/spawn.py:165] Terminating process 243669 via signal SIGTERM
+W1206 05:09:54.764000 278295 torch/multiprocessing/spawn.py:165] Terminating process 279611 via signal SIGTERM
+W1206 05:09:54.766000 278295 torch/multiprocessing/spawn.py:165] Terminating process 279612 via signal SIGTERM
+W1206 05:09:54.766000 278295 torch/multiprocessing/spawn.py:165] Terminating process 279614 via signal SIGTERM
 ------------------------------ Captured log call -------------------------------
-WARNING  torch.multiprocessing.spawn:spawn.py:165 Terminating process 243666 via signal SIGTERM
-WARNING  torch.multiprocessing.spawn:spawn.py:165 Terminating process 243668 via signal SIGTERM
-WARNING  torch.multiprocessing.spawn:spawn.py:165 Terminating process 243669 via signal SIGTERM
+WARNING  torch.multiprocessing.spawn:spawn.py:165 Terminating process 279611 via signal SIGTERM
+WARNING  torch.multiprocessing.spawn:spawn.py:165 Terminating process 279612 via signal SIGTERM
+WARNING  torch.multiprocessing.spawn:spawn.py:165 Terminating process 279614 via signal SIGTERM
 ___________________________ test_padding_equivalence ___________________________
 
 custom_build_args = {'md_name': 'mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale', 'blob_gen_cmd': ['/usr/local/lib/python3.12/dist-package...ile/01_fmha/generate.py -d fwd --receipt 100 --filter *_bf16*_nbias*_nmask*_nlse*_ndropout*_nqscale* --output_dir {}']}
@@ -648,7 +648,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:231: in _aiter_dense_attent
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'aiter.jit.mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale'
-import_ = <function _gcd_import at 0x76139a2980e0>
+import_ = <function _gcd_import at 0x75109a39c0e0>
 
 >   ???
 E   ModuleNotFoundError: No module named 'aiter.jit.mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale'
@@ -657,13 +657,13 @@ E   ModuleNotFoundError: No module named 'aiter.jit.mha_fwd_bf16_nbias_nmask_nls
 ---------------------------- Captured stdout setup -----------------------------
 --- Running test: test_padding_equivalence
 ----------------------------- Captured stderr call -----------------------------
-[aiter] [pid=242350 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
+[aiter] [pid=278295 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
 [aiter] Current hipcc not support: -mllvm -amdgpu-coerce-illegal-types=1, skip it.
-[aiter] [pid=242350 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 198.9s [0m
+[aiter] [pid=278295 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 199.8s [0m
 ------------------------------ Captured log call -------------------------------
-INFO     aiter:core.py:1282 [pid=242350 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
+INFO     aiter:core.py:1282 [pid=278295 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
 WARNING  aiter:core.py:843 Current hipcc not support: -mllvm -amdgpu-coerce-illegal-types=1, skip it.
-INFO     aiter:core.py:1546 [pid=242350 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 198.9s [0m
+INFO     aiter:core.py:1546 [pid=278295 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 199.8s [0m
 _______________________________ test_fa_vs_sdpa ________________________________
 
 custom_build_args = {'md_name': 'mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale', 'blob_gen_cmd': ['/usr/local/lib/py...ty/composable_kernel/example/ck_tile/01_fmha/generate.py -d fwd_splitkv --receipt 200 --filter " @ " --output_dir {}']}
@@ -861,7 +861,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:750: in _forward_varlen_mas
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'aiter.jit.mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale'
-import_ = <function _gcd_import at 0x76139a2980e0>
+import_ = <function _gcd_import at 0x75109a39c0e0>
 
 >   ???
 E   ModuleNotFoundError: No module named 'aiter.jit.mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale'
@@ -870,11 +870,11 @@ E   ModuleNotFoundError: No module named 'aiter.jit.mha_varlen_fwd_bf16_nlogits_
 ---------------------------- Captured stdout setup -----------------------------
 --- Running test: test_fa_vs_sdpa
 ----------------------------- Captured stderr call -----------------------------
-[aiter] [pid=242350 pname=MainProcess] start build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale] under /home/user/.aiter/jit/build/mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale
-[aiter] [pid=242350 pname=MainProcess] [32mfinish build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale], cost 54.1s [0m
+[aiter] [pid=278295 pname=MainProcess] start build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale] under /home/user/.aiter/jit/build/mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale
+[aiter] [pid=278295 pname=MainProcess] [32mfinish build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale], cost 54.0s [0m
 ------------------------------ Captured log call -------------------------------
-INFO     aiter:core.py:1282 [pid=242350 pname=MainProcess] start build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale] under /home/user/.aiter/jit/build/mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale
-INFO     aiter:core.py:1546 [pid=242350 pname=MainProcess] [32mfinish build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale], cost 54.1s [0m
+INFO     aiter:core.py:1282 [pid=278295 pname=MainProcess] start build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale] under /home/user/.aiter/jit/build/mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale
+INFO     aiter:core.py:1546 [pid=278295 pname=MainProcess] [32mfinish build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale], cost 54.0s [0m
 __________________ test_flash_attn_func_preferred_over_varlen __________________
 
 custom_build_args = {'md_name': 'mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale', 'blob_gen_cmd': ['/usr/local/lib/python3.12/dist-package...ile/01_fmha/generate.py -d fwd --receipt 100 --filter *_bf16*_nbias*_nmask*_nlse*_ndropout*_nqscale* --output_dir {}']}
@@ -1062,7 +1062,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:231: in _aiter_dense_attent
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'aiter.jit.mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale'
-import_ = <function _gcd_import at 0x76139a2980e0>
+import_ = <function _gcd_import at 0x75109a39c0e0>
 
 >   ???
 E   ModuleNotFoundError: No module named 'aiter.jit.mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale'
@@ -1071,11 +1071,11 @@ E   ModuleNotFoundError: No module named 'aiter.jit.mha_fwd_bf16_nbias_nmask_nls
 ---------------------------- Captured stdout setup -----------------------------
 --- Running test: test_flash_attn_func_preferred_over_varlen
 ----------------------------- Captured stderr call -----------------------------
-[aiter] [pid=242350 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
-[aiter] [pid=242350 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 0.3s [0m
+[aiter] [pid=278295 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
+[aiter] [pid=278295 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 0.3s [0m
 ------------------------------ Captured log call -------------------------------
-INFO     aiter:core.py:1282 [pid=242350 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
-INFO     aiter:core.py:1546 [pid=242350 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 0.3s [0m
+INFO     aiter:core.py:1282 [pid=278295 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
+INFO     aiter:core.py:1546 [pid=278295 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 0.3s [0m
 ___________________ test_cross_attn_key_padding_vs_sdpa[40] ____________________
 
 custom_build_args = {'md_name': 'mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale', 'blob_gen_cmd': ['/usr/local/lib/py...ty/composable_kernel/example/ck_tile/01_fmha/generate.py -d fwd_splitkv --receipt 200 --filter " @ " --output_dir {}']}
@@ -1251,7 +1251,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:750: in _forward_varlen_mas
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'aiter.jit.mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale'
-import_ = <function _gcd_import at 0x76139a2980e0>
+import_ = <function _gcd_import at 0x75109a39c0e0>
 
 >   ???
 E   ModuleNotFoundError: No module named 'aiter.jit.mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale'
@@ -1260,11 +1260,11 @@ E   ModuleNotFoundError: No module named 'aiter.jit.mha_varlen_fwd_bf16_nlogits_
 ---------------------------- Captured stdout setup -----------------------------
 --- Running test: test_cross_attn_key_padding_vs_sdpa[40]
 ----------------------------- Captured stderr call -----------------------------
-[aiter] [pid=242350 pname=MainProcess] start build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale] under /home/user/.aiter/jit/build/mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale
-[aiter] [pid=242350 pname=MainProcess] [32mfinish build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale], cost 0.3s [0m
+[aiter] [pid=278295 pname=MainProcess] start build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale] under /home/user/.aiter/jit/build/mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale
+[aiter] [pid=278295 pname=MainProcess] [32mfinish build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale], cost 0.3s [0m
 ------------------------------ Captured log call -------------------------------
-INFO     aiter:core.py:1282 [pid=242350 pname=MainProcess] start build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale] under /home/user/.aiter/jit/build/mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale
-INFO     aiter:core.py:1546 [pid=242350 pname=MainProcess] [32mfinish build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale], cost 0.3s [0m
+INFO     aiter:core.py:1282 [pid=278295 pname=MainProcess] start build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale] under /home/user/.aiter/jit/build/mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale
+INFO     aiter:core.py:1546 [pid=278295 pname=MainProcess] [32mfinish build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale], cost 0.3s [0m
 ___________________ test_cross_attn_key_padding_vs_sdpa[256] ___________________
 
 custom_build_args = {'md_name': 'mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale', 'blob_gen_cmd': ['/usr/local/lib/py...ty/composable_kernel/example/ck_tile/01_fmha/generate.py -d fwd_splitkv --receipt 200 --filter " @ " --output_dir {}']}
@@ -1440,7 +1440,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:750: in _forward_varlen_mas
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'aiter.jit.mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale'
-import_ = <function _gcd_import at 0x76139a2980e0>
+import_ = <function _gcd_import at 0x75109a39c0e0>
 
 >   ???
 E   ModuleNotFoundError: No module named 'aiter.jit.mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale'
@@ -1449,14 +1449,14 @@ E   ModuleNotFoundError: No module named 'aiter.jit.mha_varlen_fwd_bf16_nlogits_
 ---------------------------- Captured stdout setup -----------------------------
 --- Running test: test_cross_attn_key_padding_vs_sdpa[256]
 ----------------------------- Captured stderr call -----------------------------
-[aiter] [pid=242350 pname=MainProcess] start build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale] under /home/user/.aiter/jit/build/mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale
-[aiter] [pid=242350 pname=MainProcess] [32mfinish build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale], cost 0.3s [0m
+[aiter] [pid=278295 pname=MainProcess] start build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale] under /home/user/.aiter/jit/build/mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale
+[aiter] [pid=278295 pname=MainProcess] [32mfinish build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale], cost 0.3s [0m
 ------------------------------ Captured log call -------------------------------
-INFO     aiter:core.py:1282 [pid=242350 pname=MainProcess] start build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale] under /home/user/.aiter/jit/build/mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale
-INFO     aiter:core.py:1546 [pid=242350 pname=MainProcess] [32mfinish build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale], cost 0.3s [0m
+INFO     aiter:core.py:1282 [pid=278295 pname=MainProcess] start build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale] under /home/user/.aiter/jit/build/mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale
+INFO     aiter:core.py:1546 [pid=278295 pname=MainProcess] [32mfinish build [mha_varlen_fwd_bf16_nlogits_nbias_nmask_nlse_ndropout_nskip_nqscale], cost 0.3s [0m
 __________________ test_real_fa4_dense_hopper_fullgraph[64-1] __________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75cdfdd87260>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74c9d0fb9ca0>
 kv_heads = 1, head_size = 64
 
     @hardware_test(res={"cuda": "H100"}, num_cards=1)
@@ -1509,7 +1509,7 @@ E   ModuleNotFoundError: No module named 'cuda'
 --- Running test: test_real_fa4_dense_hopper_fullgraph[64-1]
 __________________ test_real_fa4_dense_hopper_fullgraph[64-2] __________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75cdfb4d7050>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74cafdd0a2d0>
 kv_heads = 2, head_size = 64
 
     @hardware_test(res={"cuda": "H100"}, num_cards=1)
@@ -1562,7 +1562,7 @@ E   ModuleNotFoundError: No module named 'cuda'
 --- Running test: test_real_fa4_dense_hopper_fullgraph[64-2]
 __________________ test_real_fa4_dense_hopper_fullgraph[64-4] __________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75cd13ebe510>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74c9c8ab6c90>
 kv_heads = 4, head_size = 64
 
     @hardware_test(res={"cuda": "H100"}, num_cards=1)
@@ -1615,7 +1615,7 @@ E   ModuleNotFoundError: No module named 'cuda'
 --- Running test: test_real_fa4_dense_hopper_fullgraph[64-4]
 _________________ test_real_fa4_dense_hopper_fullgraph[128-1] __________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75cd13e7d970>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74c9c8ab7980>
 kv_heads = 1, head_size = 128
 
     @hardware_test(res={"cuda": "H100"}, num_cards=1)
@@ -1668,7 +1668,7 @@ E   ModuleNotFoundError: No module named 'cuda'
 --- Running test: test_real_fa4_dense_hopper_fullgraph[128-1]
 _________________ test_real_fa4_dense_hopper_fullgraph[128-2] __________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75cdb80ea330>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74c9c8abd820>
 kv_heads = 2, head_size = 128
 
     @hardware_test(res={"cuda": "H100"}, num_cards=1)
@@ -1721,7 +1721,7 @@ E   ModuleNotFoundError: No module named 'cuda'
 --- Running test: test_real_fa4_dense_hopper_fullgraph[128-2]
 _________________ test_real_fa4_dense_hopper_fullgraph[128-4] __________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75cd13e7c1d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74c9c8ab6510>
 kv_heads = 4, head_size = 128
 
     @hardware_test(res={"cuda": "H100"}, num_cards=1)
@@ -2106,11 +2106,11 @@ E                   torch.testing._internal.optests.generate_tests.OpCheckError:
 ---------------------------- Captured stdout setup -----------------------------
 --- Running test: test_real_aiter_custom_op_schema[False]
 ----------------------------- Captured stderr call -----------------------------
-[aiter] [pid=242350 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
-[aiter] [pid=242350 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 0.3s [0m
+[aiter] [pid=278295 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
+[aiter] [pid=278295 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 0.3s [0m
 ------------------------------ Captured log call -------------------------------
-INFO     aiter:core.py:1282 [pid=242350 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
-INFO     aiter:core.py:1546 [pid=242350 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 0.3s [0m
+INFO     aiter:core.py:1282 [pid=278295 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
+INFO     aiter:core.py:1546 [pid=278295 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 0.3s [0m
 ____________________ test_real_aiter_custom_op_schema[True] ____________________
 
 custom_build_args = {'md_name': 'mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale', 'blob_gen_cmd': ['/usr/local/lib/python3.12/dist-package...ile/01_fmha/generate.py -d fwd --receipt 100 --filter *_bf16*_nbias*_nmask*_nlse*_ndropout*_nqscale* --output_dir {}']}
@@ -2442,11 +2442,11 @@ E                   torch.testing._internal.optests.generate_tests.OpCheckError:
 ---------------------------- Captured stdout setup -----------------------------
 --- Running test: test_real_aiter_custom_op_schema[True]
 ----------------------------- Captured stderr call -----------------------------
-[aiter] [pid=242350 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
-[aiter] [pid=242350 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 0.3s [0m
+[aiter] [pid=278295 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
+[aiter] [pid=278295 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 0.3s [0m
 ------------------------------ Captured log call -------------------------------
-INFO     aiter:core.py:1282 [pid=242350 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
-INFO     aiter:core.py:1546 [pid=242350 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 0.3s [0m
+INFO     aiter:core.py:1282 [pid=278295 pname=MainProcess] start build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale] under /home/user/.aiter/jit/build/mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale
+INFO     aiter:core.py:1546 [pid=278295 pname=MainProcess] [32mfinish build [mha_fwd_bf16_nbias_nmask_nlse_ndropout_nqscale], cost 0.3s [0m
 _____________________ test_fp8_constant_v_native[128-256] ______________________
 
 seq_len = 256, head_dim = 128
@@ -2477,7 +2477,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080ef4a0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9d0f46120>
 query = tensor([[[[-0.1235,  0.0942,  0.1187,  ...,  0.0066,  0.0903, -0.0625],
           [ 0.0713,  0.0432,  0.1118,  ...,  0...         [ 0.1611,  0.0067,  0.0420,  ..., -0.1240, -0.0522, -0.0187]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -2585,7 +2585,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080ecd10>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9d0f47c20>
 query = tensor([[[[-0.1235,  0.0942,  0.1187,  ...,  0.0066,  0.0903, -0.0625],
           [ 0.0713,  0.0432,  0.1118,  ...,  0...         [-0.0649,  0.0078, -0.0542,  ..., -0.0457, -0.1699,  0.0342]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -2693,7 +2693,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080ec440>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9d0f45880>
 query = tensor([[[[-0.1235,  0.0942,  0.1187,  ...,  0.0066,  0.0903, -0.0625],
           [ 0.0713,  0.0432,  0.1118,  ...,  0...         [-0.0771, -0.1816, -0.2539,  ..., -0.0337, -0.0742, -0.0947]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -2801,7 +2801,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080ef5f0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9d0f3ae10>
 query = tensor([[[[-0.1235,  0.0942,  0.1187,  ...,  0.1699, -0.1934, -0.1514],
           [-0.1147,  0.0417, -0.0427,  ..., -0...         [-0.1357, -0.2002,  0.0153,  ...,  0.0859,  0.2852,  0.0079]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -2909,7 +2909,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080ec080>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9d0f39e80>
 query = tensor([[[[-0.1235,  0.0942,  0.1187,  ...,  0.1699, -0.1934, -0.1514],
           [-0.1147,  0.0417, -0.0427,  ..., -0...         [ 0.0752,  0.1226,  0.0613,  ...,  0.0339, -0.0334,  0.0327]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -3017,7 +3017,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080efe60>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9d0f3bf80>
 query = tensor([[[[-0.1235,  0.0942,  0.1187,  ...,  0.1699, -0.1934, -0.1514],
           [-0.1147,  0.0417, -0.0427,  ..., -0...         [-0.0579,  0.0562,  0.0297,  ...,  0.2031, -0.0444,  0.0674]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -3137,7 +3137,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080ecbf0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9d0f3b050>
 query = tensor([[[[-0.3086,  0.2354,  0.2969,  ...,  0.1914, -0.2168, -0.0977],
           [ 0.8789,  0.0879, -1.0391,  ...,  0...         [-0.3438, -3.9219, -2.3281,  ..., -3.8438, -0.5703, -4.5625]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -3259,7 +3259,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd0804fbf0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9d0f47230>
 query = tensor([[[[-0.3086,  0.2354,  0.2969,  ...,  0.1914, -0.2168, -0.0977],
           [ 0.8789,  0.0879, -1.0391,  ...,  0...         [-0.3438, -3.9219, -2.3281,  ..., -3.8438, -0.5703, -4.5625]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -3381,7 +3381,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd0804eb40>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8afc380>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  1.9141e-01,
            -2.1680e-01, -9.7656e-02],
           [...38e-01,  2.8594e+00,  ..., -2.3750e+00,
@@ -3504,7 +3504,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd0804f560>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8aff890>
 query = tensor([[[[-0.3086,  0.2354,  0.2969,  ...,  0.1914, -0.2168, -0.0977],
           [ 0.8789,  0.0879, -1.0391,  ...,  0...         [-0.3438, -3.9219, -2.3281,  ..., -3.8438, -0.5703, -4.5625]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -3626,7 +3626,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd0804c980>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8aff620>
 query = tensor([[[[-0.3086,  0.2354,  0.2969,  ...,  0.1914, -0.2168, -0.0977],
           [ 0.8789,  0.0879, -1.0391,  ...,  0...         [-0.3438, -3.9219, -2.3281,  ..., -3.8438, -0.5703, -4.5625]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -3748,7 +3748,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080b5a60>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9d0f441a0>
 query = tensor([[[[-0.3086,  0.2354,  0.2969,  ...,  0.1914, -0.2168, -0.0977],
           [ 0.8789,  0.0879, -1.0391,  ...,  0...         [-0.3438, -3.9219, -2.3281,  ..., -3.8438, -0.5703, -4.5625]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -3870,7 +3870,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080b62d0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cafdd92a50>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  1.9141e-01,
            -2.1680e-01, -9.7656e-02],
           [...38e-01,  2.8594e+00,  ..., -2.3750e+00,
@@ -3993,7 +3993,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080b4aa0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cafdd92300>
 query = tensor([[[[-0.3086,  0.2354,  0.2969,  ...,  0.1914, -0.2168, -0.0977],
           [ 0.8789,  0.0879, -1.0391,  ...,  0...         [-0.3438, -3.9219, -2.3281,  ..., -3.8438, -0.5703, -4.5625]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -4115,7 +4115,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080b51f0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cafdd92210>
 query = tensor([[[[-0.3083,  0.2351,  0.2976,  ...,  0.1912, -0.2172, -0.0975],
           [ 0.8804,  0.0880, -1.0420,  ...,  0...          [-0.3440, -3.9180, -2.3281,  ..., -3.8379, -0.5693, -4.5625]]]],
        device='cuda:0', dtype=torch.float16)
@@ -4237,7 +4237,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd0804e0f0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a85d60>
 query = tensor([[[[-0.3083,  0.2351,  0.2976,  ...,  0.1912, -0.2172, -0.0975],
           [ 0.8804,  0.0880, -1.0420,  ...,  0...          [-0.3440, -3.9180, -2.3281,  ..., -3.8379, -0.5693, -4.5625]]]],
        device='cuda:0', dtype=torch.float16)
@@ -4358,7 +4358,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080b7410>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a87ce0>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  1.9116e-01,
            -2.1716e-01, -9.7534e-02],
           [...389e-01,  2.8555e+00,  ..., -2.3750e+00,
@@ -4480,7 +4480,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080b4770>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a87920>
 query = tensor([[[[-0.3083,  0.2351,  0.2976,  ...,  0.1912, -0.2172, -0.0975],
           [ 0.8804,  0.0880, -1.0420,  ...,  0...          [-0.3440, -3.9180, -2.3281,  ..., -3.8379, -0.5693, -4.5625]]]],
        device='cuda:0', dtype=torch.float16)
@@ -4602,7 +4602,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080b6510>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a879e0>
 query = tensor([[[[-0.3083,  0.2351,  0.2976,  ...,  0.1912, -0.2172, -0.0975],
           [ 0.8804,  0.0880, -1.0420,  ...,  0...          [-0.3440, -3.9180, -2.3281,  ..., -3.8379, -0.5693, -4.5625]]]],
        device='cuda:0', dtype=torch.float16)
@@ -4724,7 +4724,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080d0800>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8afd160>
 query = tensor([[[[-0.3083,  0.2351,  0.2976,  ...,  0.1912, -0.2172, -0.0975],
           [ 0.8804,  0.0880, -1.0420,  ...,  0...          [-0.3440, -3.9180, -2.3281,  ..., -3.8379, -0.5693, -4.5625]]]],
        device='cuda:0', dtype=torch.float16)
@@ -4845,7 +4845,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080d3bf0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a86630>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  1.9116e-01,
            -2.1716e-01, -9.7534e-02],
           [...389e-01,  2.8555e+00,  ..., -2.3750e+00,
@@ -4967,7 +4967,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080d3110>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8ab7e90>
 query = tensor([[[[-0.3083,  0.2351,  0.2976,  ...,  0.1912, -0.2172, -0.0975],
           [ 0.8804,  0.0880, -1.0420,  ...,  0...          [-0.3440, -3.9180, -2.3281,  ..., -3.8379, -0.5693, -4.5625]]]],
        device='cuda:0', dtype=torch.float16)
@@ -5090,7 +5090,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080d2b40>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a852e0>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  1.6479e-02,
             2.2559e-01, -1.5625e-01],
           [...97e-01,  9.8438e-01,  ...,  1.7188e+00,
@@ -5214,7 +5214,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080b6d20>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a75460>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  1.6479e-02,
             2.2559e-01, -1.5625e-01],
           [...97e-01,  9.8438e-01,  ...,  1.7188e+00,
@@ -5337,7 +5337,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080d0440>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a77f80>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  1.6479e-02,
             2.2559e-01, -1.5625e-01],
           [...00e+00,  1.1484e+00,  ...,  2.0938e+00,
@@ -5460,7 +5460,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080d0380>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a770b0>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  1.6479e-02,
             2.2559e-01, -1.5625e-01],
           [...97e-01,  9.8438e-01,  ...,  1.7188e+00,
@@ -5584,7 +5584,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080d0e30>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a77380>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  1.6479e-02,
             2.2559e-01, -1.5625e-01],
           [...97e-01,  9.8438e-01,  ...,  1.7188e+00,
@@ -5707,7 +5707,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd121ebbc0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a86ab0>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  1.6479e-02,
             2.2559e-01, -1.5625e-01],
           [...97e-01,  9.8438e-01,  ...,  1.7188e+00,
@@ -5829,7 +5829,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd121e9520>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a770b0>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  1.6479e-02,
             2.2559e-01, -1.5625e-01],
           [...00e+00,  1.1484e+00,  ...,  2.0938e+00,
@@ -5951,7 +5951,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd121ebef0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a75b20>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  1.6479e-02,
             2.2559e-01, -1.5625e-01],
           [...97e-01,  9.8438e-01,  ...,  1.7188e+00,
@@ -6075,7 +6075,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd121eb8f0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a76210>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  1.6495e-02,
             2.2546e-01, -1.5588e-01],
           [...150e-01,  9.8438e-01,  ...,  1.7168e+00,
@@ -6198,7 +6198,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cdfdba6ab0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab00b1fd0>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  1.6495e-02,
             2.2546e-01, -1.5588e-01],
           [...150e-01,  9.8438e-01,  ...,  1.7168e+00,
@@ -6320,7 +6320,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cdfdba6d80>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab00b0320>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  1.6495e-02,
             2.2546e-01, -1.5588e-01],
           [...029e+00,  1.1455e+00,  ...,  2.0938e+00,
@@ -6442,7 +6442,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cdfdba7290>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab00b0980>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  1.6495e-02,
             2.2546e-01, -1.5588e-01],
           [...150e-01,  9.8438e-01,  ...,  1.7168e+00,
@@ -6566,7 +6566,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cdfdba6ff0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab00b1070>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  1.6495e-02,
             2.2546e-01, -1.5588e-01],
           [...150e-01,  9.8438e-01,  ...,  1.7168e+00,
@@ -6689,7 +6689,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd1217ebd0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a753a0>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  1.6495e-02,
             2.2546e-01, -1.5588e-01],
           [...150e-01,  9.8438e-01,  ...,  1.7168e+00,
@@ -6811,7 +6811,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd1217ff50>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8abf8c0>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  1.6495e-02,
             2.2546e-01, -1.5588e-01],
           [...029e+00,  1.1455e+00,  ...,  2.0938e+00,
@@ -6933,7 +6933,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd1217caa0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a76ba0>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  1.6495e-02,
             2.2546e-01, -1.5588e-01],
           [...150e-01,  9.8438e-01,  ...,  1.7168e+00,
@@ -7058,7 +7058,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd1217f410>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a76de0>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  9.3750e-02,
            -3.4570e-01,  2.1094e-01],
           [...89e-01, -3.5156e+00,  ..., -2.3750e+00,
@@ -7182,7 +7182,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cdfdba6f30>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab00b3ef0>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  9.3750e-02,
            -3.4570e-01,  2.1094e-01],
           [...89e-01, -3.5156e+00,  ..., -2.3750e+00,
@@ -7306,7 +7306,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd1217f110>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab00b0950>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  9.3750e-02,
            -3.4570e-01,  2.1094e-01],
           [...53e-01,  1.6562e+00,  ..., -1.6250e+00,
@@ -7430,7 +7430,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd1217efc0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab00b03e0>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  9.3750e-02,
            -3.4570e-01,  2.1094e-01],
           [...89e-01, -3.5156e+00,  ..., -2.3750e+00,
@@ -7555,7 +7555,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd1217db80>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab00b29f0>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  9.3750e-02,
            -3.4570e-01,  2.1094e-01],
           [...89e-01, -3.5156e+00,  ..., -2.3750e+00,
@@ -7678,7 +7678,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee223710>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab0047f80>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  9.3750e-02,
            -3.4570e-01,  2.1094e-01],
           [...89e-01, -3.5156e+00,  ..., -2.3750e+00,
@@ -7801,7 +7801,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cdfdba7500>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab0045880>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  9.3750e-02,
            -3.4570e-01,  2.1094e-01],
           [...53e-01,  1.6562e+00,  ..., -1.6250e+00,
@@ -7924,7 +7924,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cdfdba78c0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab0047500>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  9.3750e-02,
            -3.4570e-01,  2.1094e-01],
           [...89e-01, -3.5156e+00,  ..., -2.3750e+00,
@@ -8049,7 +8049,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cdfdba77d0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab0047d10>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  9.3811e-02,
            -3.4521e-01,  2.1143e-01],
           [...240e-01, -3.5098e+00,  ..., -2.3750e+00,
@@ -8172,7 +8172,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee220ec0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab00458e0>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  9.3811e-02,
            -3.4521e-01,  2.1143e-01],
           [...240e-01, -3.5098e+00,  ..., -2.3750e+00,
@@ -8295,7 +8295,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee223fb0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab0047dd0>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  9.3811e-02,
            -3.4521e-01,  2.1143e-01],
           [...807e-01,  1.6543e+00,  ..., -1.6250e+00,
@@ -8418,7 +8418,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2224e0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab0047560>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  9.3811e-02,
            -3.4521e-01,  2.1143e-01],
           [...240e-01, -3.5098e+00,  ..., -2.3750e+00,
@@ -8542,7 +8542,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2233b0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab00473b0>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  9.3811e-02,
            -3.4521e-01,  2.1143e-01],
           [...240e-01, -3.5098e+00,  ..., -2.3750e+00,
@@ -8665,7 +8665,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2ce2a0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3537710>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  9.3811e-02,
            -3.4521e-01,  2.1143e-01],
           [...240e-01, -3.5098e+00,  ..., -2.3750e+00,
@@ -8788,7 +8788,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee223320>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cafddb0470>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  9.3811e-02,
            -3.4521e-01,  2.1143e-01],
           [...807e-01,  1.6543e+00,  ..., -1.6250e+00,
@@ -8911,7 +8911,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee222d80>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cafddb08c0>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  9.3811e-02,
            -3.4521e-01,  2.1143e-01],
           [...240e-01, -3.5098e+00,  ..., -2.3750e+00,
@@ -9036,7 +9036,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee223ec0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cafddb0710>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  4.2578e-01,
            -4.8438e-01, -3.7891e-01],
           [...22e+00, -1.7090e-01,  ...,  2.0938e+00,
@@ -9159,7 +9159,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2cfb90>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3535520>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  4.2578e-01,
            -4.8438e-01, -3.7891e-01],
           [...22e+00, -1.7090e-01,  ...,  2.0938e+00,
@@ -9282,7 +9282,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2ce330>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3537cb0>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  4.2578e-01,
            -4.8438e-01, -3.7891e-01],
           [...66e-01,  5.8984e-01,  ..., -6.1328e-01,
@@ -9405,7 +9405,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2ce5a0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3535b50>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  4.2578e-01,
            -4.8438e-01, -3.7891e-01],
           [...22e+00, -1.7090e-01,  ...,  2.0938e+00,
@@ -9528,7 +9528,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2ce630>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3537440>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  4.2578e-01,
            -4.8438e-01, -3.7891e-01],
           [...22e+00, -1.7090e-01,  ...,  2.0938e+00,
@@ -9650,7 +9650,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2cefc0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f35145f0>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  4.2578e-01,
            -4.8438e-01, -3.7891e-01],
           [...22e+00, -1.7090e-01,  ...,  2.0938e+00,
@@ -9772,7 +9772,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2cec00>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3535f40>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  4.2578e-01,
            -4.8438e-01, -3.7891e-01],
           [...66e-01,  5.8984e-01,  ..., -6.1328e-01,
@@ -9894,7 +9894,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2ceae0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3535820>
 query = tensor([[[[-3.0859e-01,  2.3535e-01,  2.9688e-01,  ...,  4.2578e-01,
            -4.8438e-01, -3.7891e-01],
           [...22e+00, -1.7090e-01,  ...,  2.0938e+00,
@@ -10017,7 +10017,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2ceba0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3537110>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  4.2651e-01,
            -4.8486e-01, -3.7939e-01],
           [...883e+00, -1.7065e-01,  ...,  2.0938e+00,
@@ -10139,7 +10139,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2c2150>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3515b50>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  4.2651e-01,
            -4.8486e-01, -3.7939e-01],
           [...883e+00, -1.7065e-01,  ...,  2.0938e+00,
@@ -10261,7 +10261,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2c1190>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3516a80>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  4.2651e-01,
            -4.8486e-01, -3.7939e-01],
           [...412e-01,  5.9131e-01,  ..., -6.1475e-01,
@@ -10383,7 +10383,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2c2a50>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f35143b0>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  4.2651e-01,
            -4.8486e-01, -3.7939e-01],
           [...883e+00, -1.7065e-01,  ...,  2.0938e+00,
@@ -10506,7 +10506,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2c18e0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3514440>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  4.2651e-01,
            -4.8486e-01, -3.7939e-01],
           [...883e+00, -1.7065e-01,  ...,  2.0938e+00,
@@ -10628,7 +10628,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2ce8d0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3535a00>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  4.2651e-01,
            -4.8486e-01, -3.7939e-01],
           [...883e+00, -1.7065e-01,  ...,  2.0938e+00,
@@ -10750,7 +10750,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2c1fa0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3517c20>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  4.2651e-01,
            -4.8486e-01, -3.7939e-01],
           [...412e-01,  5.9131e-01,  ..., -6.1475e-01,
@@ -10872,7 +10872,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2c3d10>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f35144a0>
 query = tensor([[[[-3.0835e-01,  2.3511e-01,  2.9761e-01,  ...,  4.2651e-01,
            -4.8486e-01, -3.7939e-01],
           [...883e+00, -1.7065e-01,  ...,  2.0938e+00,
@@ -10979,7 +10979,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2c1280>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3514ef0>
 query = tensor([[[[-1.2344e+00,  9.4141e-01,  1.1875e+00,  ...,  6.5918e-02,
             9.0234e-01, -6.2500e-01],
           [...80e-01, -2.7710e-02,  ...,  3.8086e-01,
@@ -11061,7 +11061,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_fused_qkv_views_match_contiguous_inputs
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype0-16] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee27a1b0>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f353ab10>
 head_dim = 16, dtype = torch.bfloat16, seq = 1
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -11101,7 +11101,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee27bef0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8af7080>
 query = tensor([[[[-0.5625, -2.8906,  0.1436, -0.6250, -1.4844,  1.3516,  0.4238,
             1.2344,  1.4609,  0.1904,  1.507...8, -0.1572,  0.1689,  0.4395,  1.2891,  0.8867,
             0.2715, -0.1270]]]], device='cuda:0', dtype=torch.bfloat16)
@@ -11181,7 +11181,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype0-16]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype0-48] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2795e0>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f3539d60>
 head_dim = 48, dtype = torch.bfloat16, seq = 1
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -11221,7 +11221,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2c0e00>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3515bb0>
 query = tensor([[[[-5.6250e-01, -2.8906e+00,  1.4355e-01, -6.2500e-01, -1.4844e+00,
             1.3516e+00,  4.2383e-01,  1.23...7e-01,  4.5312e-01,
            -1.4941e-01,  3.8086e-01, -1.4297e+00]]]], device='cuda:0',
@@ -11304,7 +11304,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype0-48]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype0-96] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2abbf0>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f3522ff0>
 head_dim = 96, dtype = torch.bfloat16, seq = 1
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -11344,7 +11344,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2ab9e0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9d0f39bb0>
 query = tensor([[[[-5.6250e-01, -2.8906e+00,  1.4355e-01, -6.2500e-01, -1.4844e+00,
             1.3516e+00,  4.2383e-01,  1.23...  1.5625e+00, -2.2754e-01,  2.4902e-01, -9.6094e-01,
            -1.1016e+00]]]], device='cuda:0', dtype=torch.bfloat16)
@@ -11426,7 +11426,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype0-96]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype0-128] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2e1b80>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f34cad50>
 head_dim = 128, dtype = torch.bfloat16, seq = 1
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -11466,7 +11466,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2e3200>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f34cbd10>
 query = tensor([[[[-5.6250e-01, -2.8906e+00,  1.4355e-01, -6.2500e-01, -1.4844e+00,
             1.3516e+00,  4.2383e-01,  1.23...5e-01,  7.2656e-01,
            -1.8203e+00, -8.0859e-01,  3.4570e-01]]]], device='cuda:0',
@@ -11548,7 +11548,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype0-128]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype0-192] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2008c0>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f35a5910>
 head_dim = 192, dtype = torch.bfloat16, seq = 1
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -11588,7 +11588,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd0804f350>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8a75d30>
 query = tensor([[[[-5.6250e-01, -2.8906e+00,  1.4355e-01, -6.2500e-01, -1.4844e+00,
             1.3516e+00,  4.2383e-01,  1.23... -9.4531e-01,  3.8477e-01,  6.8848e-02,
            -1.0625e+00,  1.7422e+00]]]], device='cuda:0', dtype=torch.bfloat16)
@@ -11668,7 +11668,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype0-192]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype0-256] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2e2a50>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f34cb530>
 head_dim = 256, dtype = torch.bfloat16, seq = 1
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -11708,7 +11708,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2e3770>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f34c8050>
 query = tensor([[[[-5.6250e-01, -2.8906e+00,  1.4355e-01, -6.2500e-01, -1.4844e+00,
             1.3516e+00,  4.2383e-01,  1.23... -1.3770e-01, -7.1484e-01,  1.1562e+00,  7.5195e-02,
            -4.4531e-01]]]], device='cuda:0', dtype=torch.bfloat16)
@@ -11788,7 +11788,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype0-256]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype1-16] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2e2900>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f34cb320>
 head_dim = 16, dtype = torch.float16, seq = 1
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -11828,7 +11828,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2c2900>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab35c5fd0>
 query = tensor([[[[-0.5630, -2.8965,  0.1437, -0.6245, -1.4863,  1.3496,  0.4229,
             1.2334,  1.4570,  0.1906,  1.511...18, -0.1571,  0.1686,  0.4387,  1.2861,  0.8882,
             0.2725, -0.1268]]]], device='cuda:0', dtype=torch.float16)
@@ -11908,7 +11908,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype1-16]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype1-48] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2a9ac0>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f35225d0>
 head_dim = 48, dtype = torch.float16, seq = 1
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -11948,7 +11948,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee279280>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f353bc20>
 query = tensor([[[[-5.6299e-01, -2.8965e+00,  1.4368e-01, -6.2451e-01, -1.4863e+00,
             1.3496e+00,  4.2285e-01,  1.23...83e-01,  4.5288e-01,
            -1.4954e-01,  3.8086e-01, -1.4326e+00]]]], device='cuda:0',
@@ -12031,7 +12031,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype1-48]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype1-96] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2037d0>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f34ed9d0>
 head_dim = 96, dtype = torch.float16, seq = 1
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -12071,7 +12071,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee249af0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8abe000>
 query = tensor([[[[-5.6299e-01, -2.8965e+00,  1.4368e-01, -6.2451e-01, -1.4863e+00,
             1.3496e+00,  4.2285e-01,  1.23...,  1.5635e+00, -2.2717e-01,  2.4902e-01, -9.6094e-01,
            -1.1016e+00]]]], device='cuda:0', dtype=torch.float16)
@@ -12153,7 +12153,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype1-96]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype1-128] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee27a0f0>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f353a510>
 head_dim = 128, dtype = torch.float16, seq = 1
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -12193,7 +12193,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee203170>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f35a7410>
 query = tensor([[[[-5.6299e-01, -2.8965e+00,  1.4368e-01, -6.2451e-01, -1.4863e+00,
             1.3496e+00,  4.2285e-01,  1.23...05e-01,  7.2656e-01,
            -1.8213e+00, -8.0811e-01,  3.4546e-01]]]], device='cuda:0',
@@ -12275,7 +12275,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype1-128]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype1-192] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2aaed0>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f3522ba0>
 head_dim = 192, dtype = torch.float16, seq = 1
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -12315,7 +12315,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2ab080>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3522060>
 query = tensor([[[[-5.6299e-01, -2.8965e+00,  1.4368e-01, -6.2451e-01, -1.4863e+00,
             1.3496e+00,  4.2285e-01,  1.23..., -9.4336e-01,  3.8477e-01,  6.8726e-02,
            -1.0605e+00,  1.7393e+00]]]], device='cuda:0', dtype=torch.float16)
@@ -12395,7 +12395,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype1-192]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype1-256] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2e0c20>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f34c9a90>
 head_dim = 256, dtype = torch.float16, seq = 1
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -12435,7 +12435,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2e3680>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f34c81d0>
 query = tensor([[[[-5.6299e-01, -2.8965e+00,  1.4368e-01, -6.2451e-01, -1.4863e+00,
             1.3496e+00,  4.2285e-01,  1.23..., -1.3733e-01, -7.1533e-01,  1.1543e+00,  7.5378e-02,
            -4.4458e-01]]]], device='cuda:0', dtype=torch.float16)
@@ -12515,7 +12515,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[1-dtype1-256]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype0-16] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee24b080>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f34efe30>
 head_dim = 16, dtype = torch.bfloat16, seq = 3
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -12555,7 +12555,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccc2974a40>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9c8ab5970>
 query = tensor([[[[-0.5625, -2.8906,  0.1436, -0.6250, -1.4844,  1.3516,  0.4238,
             1.2344,  1.4609,  0.1904,  1.507...3,  0.9961,  1.1172,  0.0938,  2.0469,  0.7969,
            -0.3223, -0.6211]]]], device='cuda:0', dtype=torch.bfloat16)
@@ -12635,7 +12635,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype0-16]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype0-48] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee24a960>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f34ee7e0>
 head_dim = 48, dtype = torch.bfloat16, seq = 3
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -12675,7 +12675,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cdbb4f9730>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f34c96a0>
 query = tensor([[[[-5.6250e-01, -2.8906e+00,  1.4355e-01, -6.2500e-01, -1.4844e+00,
             1.3516e+00,  4.2383e-01,  1.23...0e-01, -9.2773e-02,
            -1.1875e+00,  4.4336e-01,  5.0781e-01]]]], device='cuda:0',
@@ -12758,7 +12758,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype0-48]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype0-96] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2e3500>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f34c8320>
 head_dim = 96, dtype = torch.bfloat16, seq = 3
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -12798,7 +12798,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2793d0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f35a7ef0>
 query = tensor([[[[-5.6250e-01, -2.8906e+00,  1.4355e-01, -6.2500e-01, -1.4844e+00,
             1.3516e+00,  4.2383e-01,  1.23...  2.4219e-01,  3.8086e-01, -1.2031e+00, -1.2734e+00,
            -2.8711e-01]]]], device='cuda:0', dtype=torch.bfloat16)
@@ -12879,7 +12879,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype0-96]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype0-128] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2aa000>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f3522210>
 head_dim = 128, dtype = torch.bfloat16, seq = 3
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -12919,7 +12919,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee202d50>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3522ae0>
 query = tensor([[[[-5.6250e-01, -2.8906e+00,  1.4355e-01, -6.2500e-01, -1.4844e+00,
             1.3516e+00,  4.2383e-01,  1.23...9e+00,  1.2109e+00,
            -2.4512e-01,  1.1094e+00, -1.4648e-01]]]], device='cuda:0',
@@ -13002,7 +13002,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype0-128]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype0-192] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2c1730>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f35a4260>
 head_dim = 192, dtype = torch.bfloat16, seq = 3
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -13042,7 +13042,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2ab650>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f3515790>
 query = tensor([[[[-0.5625, -2.8906,  0.1436,  ...,  0.2490, -0.9609, -1.1016],
           [ 2.3906,  1.8203,  0.4043,  ...,  0...         [-0.0776,  0.3086, -2.3438,  ..., -2.6719, -1.7891, -0.0242]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -13122,7 +13122,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype0-192]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype0-256] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2e2bd0>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f34c9e50>
 head_dim = 256, dtype = torch.bfloat16, seq = 3
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -13162,7 +13162,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2e2ab0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f34cb6b0>
 query = tensor([[[[-0.5625, -2.8906,  0.1436,  ..., -1.8203, -0.8086,  0.3457],
           [-0.2832,  0.8008,  1.7891,  ...,  1...         [-0.6602, -1.4141, -0.1865,  ..., -0.1182, -0.9609,  0.0806]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -13242,7 +13242,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype0-256]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype1-16] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccc2976d50>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9e73edb20>
 head_dim = 16, dtype = torch.float16, seq = 3
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -13282,7 +13282,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd13e4d9a0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9d0fbad80>
 query = tensor([[[[-0.5630, -2.8965,  0.1437, -0.6245, -1.4863,  1.3496,  0.4229,
             1.2334,  1.4570,  0.1906,  1.511...41,  0.9946,  1.1191,  0.0936,  2.0508,  0.7959,
            -0.3225, -0.6230]]]], device='cuda:0', dtype=torch.float16)
@@ -13362,7 +13362,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype1-16]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype1-48] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccc2976e70>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f34ef9b0>
 head_dim = 48, dtype = torch.float16, seq = 3
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -13402,7 +13402,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2abd10>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f35165a0>
 query = tensor([[[[-5.6299e-01, -2.8965e+00,  1.4368e-01, -6.2451e-01, -1.4863e+00,
             1.3496e+00,  4.2285e-01,  1.23...96e-01, -9.2834e-02,
            -1.1836e+00,  4.4434e-01,  5.0684e-01]]]], device='cuda:0',
@@ -13485,7 +13485,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype1-48]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype1-96] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2e37a0>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f34c8650>
 head_dim = 96, dtype = torch.float16, seq = 3
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -13525,7 +13525,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd080d02f0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f35a7e60>
 query = tensor([[[[-5.6299e-01, -2.8965e+00,  1.4368e-01, -6.2451e-01, -1.4863e+00,
             1.3496e+00,  4.2285e-01,  1.23...,  2.4243e-01,  3.8086e-01, -1.2012e+00, -1.2734e+00,
            -2.8613e-01]]]], device='cuda:0', dtype=torch.float16)
@@ -13606,7 +13606,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype1-96]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype1-128] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccc29529f0>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9e73ef200>
 head_dim = 128, dtype = torch.float16, seq = 3
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -13646,7 +13646,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccc2952a80>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9e740d760>
 query = tensor([[[[-5.6299e-01, -2.8965e+00,  1.4368e-01, -6.2451e-01, -1.4863e+00,
             1.3496e+00,  4.2285e-01,  1.23...48e+00,  1.2139e+00,
            -2.4536e-01,  1.1113e+00, -1.4636e-01]]]], device='cuda:0',
@@ -13729,7 +13729,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype1-128]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype1-192] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2c1280>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f35a7aa0>
 head_dim = 192, dtype = torch.float16, seq = 3
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -13769,7 +13769,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2cfb60>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9e73ee9c0>
 query = tensor([[[[-0.5630, -2.8965,  0.1437,  ...,  0.2490, -0.9609, -1.1016],
           [ 2.3945,  1.8184,  0.4033,  ...,  0...          [-0.0776,  0.3096, -2.3418,  ..., -2.6660, -1.7891, -0.0242]]]],
        device='cuda:0', dtype=torch.float16)
@@ -13849,7 +13849,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype1-192]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype1-256] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2e1400>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f34c8fe0>
 head_dim = 256, dtype = torch.float16, seq = 3
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -13889,7 +13889,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75cd13e4e570>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f34cafc0>
 query = tensor([[[[-0.5630, -2.8965,  0.1437,  ..., -1.8213, -0.8081,  0.3455],
           [-0.2827,  0.7998,  1.7891,  ...,  1...          [-0.6611, -1.4141, -0.1870,  ..., -0.1182, -0.9604,  0.0806]]]],
        device='cuda:0', dtype=torch.float16)
@@ -13969,7 +13969,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[3-dtype1-256]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype0-16] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccc295f710>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9e740e6f0>
 head_dim = 16, dtype = torch.bfloat16, seq = 5
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -14009,7 +14009,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccc295f560>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9e740fe30>
 query = tensor([[[[-0.5625, -2.8906,  0.1436, -0.6250, -1.4844,  1.3516,  0.4238,
             1.2344,  1.4609,  0.1904,  1.507...6, -1.2578,  0.8555,  0.7422,  2.3125, -0.7969,
             0.5469,  0.3945]]]], device='cuda:0', dtype=torch.bfloat16)
@@ -14089,7 +14089,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype0-16]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype0-48] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccc2975dc0>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9e740ed20>
 head_dim = 48, dtype = torch.bfloat16, seq = 5
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -14129,7 +14129,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccc2952810>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f34ca180>
 query = tensor([[[[-5.6250e-01, -2.8906e+00,  1.4355e-01, -6.2500e-01, -1.4844e+00,
             1.3516e+00,  4.2383e-01,  1.23...2e+00, -1.2656e+00,
            -3.4180e-01, -1.0156e-01,  7.3438e-01]]]], device='cuda:0',
@@ -14212,7 +14212,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype0-48]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype0-96] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2ab200>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9e73eef00>
 head_dim = 96, dtype = torch.bfloat16, seq = 5
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -14252,7 +14252,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2e0f50>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9e7463140>
 query = tensor([[[[-5.6250e-01, -2.8906e+00,  1.4355e-01, -6.2500e-01, -1.4844e+00,
             1.3516e+00,  4.2383e-01,  1.23... -4.2969e-01, -8.0078e-01, -4.7461e-01,  7.1094e-01,
             2.7344e-01]]]], device='cuda:0', dtype=torch.bfloat16)
@@ -14332,7 +14332,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype0-96]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype0-128] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccc2952450>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f34c9430>
 head_dim = 128, dtype = torch.bfloat16, seq = 5
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -14372,7 +14372,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2ab020>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f34cb200>
 query = tensor([[[[-0.5625, -2.8906,  0.1436,  ..., -1.3281,  0.7930,  0.8359],
           [-0.4180,  0.8047, -0.5234,  ..., -1...         [-1.0234,  0.3965,  0.3496,  ..., -0.8672, -1.0859,  1.6016]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -14452,7 +14452,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype0-128]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype0-192] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccc2982f60>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9e7419c10>
 head_dim = 192, dtype = torch.bfloat16, seq = 5
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -14492,7 +14492,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccc2983fe0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9e741b740>
 query = tensor([[[[-0.5625, -2.8906,  0.1436,  ...,  0.2490, -0.9609, -1.1016],
           [ 2.3906,  1.8203,  0.4043,  ...,  0...         [-0.4824, -1.4062,  0.4824,  ..., -1.4297,  1.7266,  0.4395]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -14572,7 +14572,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype0-192]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype0-256] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccc29b9730>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9e73da5d0>
 head_dim = 256, dtype = torch.bfloat16, seq = 5
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -14612,7 +14612,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccc29ba9c0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74cab3277bc0>
 query = tensor([[[[-0.5625, -2.8906,  0.1436,  ..., -1.8203, -0.8086,  0.3457],
           [-0.2832,  0.8008,  1.7891,  ...,  1...         [ 1.3359,  0.0091,  0.0596,  ..., -0.0542, -0.6016,  0.1187]]]],
        device='cuda:0', dtype=torch.bfloat16)
@@ -14692,7 +14692,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype0-256]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype1-16] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccc29bb050>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9e73db8f0>
 head_dim = 16, dtype = torch.float16, seq = 5
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -14732,7 +14732,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccc29f9820>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9e7399f70>
 query = tensor([[[[-0.5630, -2.8965,  0.1437, -0.6245, -1.4863,  1.3496,  0.4229,
             1.2334,  1.4570,  0.1906,  1.511...76, -1.2549,  0.8560,  0.7437,  2.3184, -0.7974,
             0.5464,  0.3938]]]], device='cuda:0', dtype=torch.float16)
@@ -14812,7 +14812,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype1-16]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype1-48] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccc29ba540>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9e73dadb0>
 head_dim = 48, dtype = torch.float16, seq = 5
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -14852,7 +14852,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccc29b82f0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9e73d85c0>
 query = tensor([[[[-5.6299e-01, -2.8965e+00,  1.4368e-01, -6.2451e-01, -1.4863e+00,
             1.3496e+00,  4.2285e-01,  1.23...41e+00, -1.2627e+00,
            -3.4253e-01, -1.0175e-01,  7.3291e-01]]]], device='cuda:0',
@@ -14935,7 +14935,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype1-48]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype1-96] ____
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccee2aae70>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9e73eeba0>
 head_dim = 96, dtype = torch.float16, seq = 5
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -14975,7 +14975,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccee2cfe00>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9e740c830>
 query = tensor([[[[-5.6299e-01, -2.8965e+00,  1.4368e-01, -6.2451e-01, -1.4863e+00,
             1.3496e+00,  4.2285e-01,  1.23..., -4.2920e-01, -7.9980e-01, -4.7388e-01,  7.0996e-01,
             2.7417e-01]]]], device='cuda:0', dtype=torch.float16)
@@ -15055,7 +15055,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype1-96]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype1-128] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccc29ba450>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9e73dabd0>
 head_dim = 128, dtype = torch.float16, seq = 5
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -15095,7 +15095,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccc29b8470>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9d0fbb080>
 query = tensor([[[[-0.5630, -2.8965,  0.1437,  ..., -1.3252,  0.7915,  0.8350],
           [-0.4182,  0.8042, -0.5239,  ..., -1...          [-1.0195,  0.3970,  0.3501,  ..., -0.8672, -1.0879,  1.6016]]]],
        device='cuda:0', dtype=torch.float16)
@@ -15175,7 +15175,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype1-128]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype1-192] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccc2983d40>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9f34ca4b0>
 head_dim = 192, dtype = torch.float16, seq = 5
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -15215,7 +15215,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccc2953fb0>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9f34cb0e0>
 query = tensor([[[[-0.5630, -2.8965,  0.1437,  ...,  0.2490, -0.9609, -1.1016],
           [ 2.3945,  1.8184,  0.4033,  ...,  0...          [-0.4819, -1.4062,  0.4824,  ..., -1.4277,  1.7285,  0.4402]]]],
        device='cuda:0', dtype=torch.float16)
@@ -15295,7 +15295,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype1-192]
 ___ test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype1-256] ___
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccc29fb110>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9e739bbc0>
 head_dim = 256, dtype = torch.float16, seq = 5
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -15335,7 +15335,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1150: in forward_fa_quant_c
     self._validate_quant_request_cuda(query, key, value, attn_metadata)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x75ccc29f1010>
+self = <vllm_omni.diffusion.attention.backends.flash_attn.FlashAttentionImpl object at 0x74c9e73d55e0>
 query = tensor([[[[-0.5630, -2.8965,  0.1437,  ..., -1.8213, -0.8081,  0.3455],
           [-0.2827,  0.7998,  1.7891,  ...,  1...          [ 1.3340,  0.0091,  0.0595,  ..., -0.0541, -0.6011,  0.1187]]]],
        device='cuda:0', dtype=torch.float16)
@@ -15415,7 +15415,7 @@ vllm_omni/diffusion/attention/backends/flash_attn.py:1109: ValueError
 --- Running test: test_fp8_hadamard_normalization_and_input_ownership_native[5-dtype1-256]
 ____________ test_fp8_fp16_attention_output_projection_native[192] _____________
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccc29f2c90>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9e73d44a0>
 kv_seq_len = 192
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -15482,7 +15482,7 @@ vllm_omni/diffusion/attention/layer.py:937: ValueError
 --- Running test: test_fp8_fp16_attention_output_projection_native[192]
 ____________ test_fp8_fp16_attention_output_projection_native[2561] ____________
 
-mocker = <pytest_mock.plugin.MockerFixture object at 0x75ccc29fbe00>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x74c9e739a7e0>
 kv_seq_len = 2561
 
     @hardware_test(res={"cuda": ["H100", "H200"]}, num_cards=1)
@@ -15549,7 +15549,7 @@ vllm_omni/diffusion/attention/layer.py:937: ValueError
 --- Running test: test_fp8_fp16_attention_output_projection_native[2561]
 ____________ test_explicit_kernels_hub_selection_does_not_fallback _____________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75cd1002fe00>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74c9f34c8e90>
 
     @pytest.mark.core_model
     @pytest.mark.cpu
@@ -15598,7 +15598,7 @@ E   ImportError: libcudart.so.13: cannot open shared object file: No such file o
 --- Running test: test_explicit_kernels_hub_selection_does_not_fallback
 ___________ test_explicit_kernels_hub_variant_miss_does_not_fallback ___________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75ccca94d070>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74c9fb3db020>
 
     @pytest.mark.core_model
     @pytest.mark.cpu
@@ -15648,7 +15648,7 @@ E   ImportError: libcudart.so.13: cannot open shared object file: No such file o
 --- Running test: test_explicit_kernels_hub_variant_miss_does_not_fallback
 __________ test_explicit_kernels_hub_preflight_uses_v2_when_v1_misses __________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75cd1002d370>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74c9fc5be8a0>
 
     @pytest.mark.core_model
     @pytest.mark.cpu
@@ -15699,7 +15699,7 @@ E   ImportError: libcudart.so.13: cannot open shared object file: No such file o
 --- Running test: test_explicit_kernels_hub_preflight_uses_v2_when_v1_misses
 _________ test_explicit_flash_attention_unavailable_does_not_fallback __________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75ccca9541a0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74c9fb314800>
 
     @pytest.mark.core_model
     @pytest.mark.cpu
@@ -15748,7 +15748,7 @@ E   ImportError: libcudart.so.13: cannot open shared object file: No such file o
 --- Running test: test_explicit_flash_attention_unavailable_does_not_fallback
 _____ test_explicit_sage_attention_unsupported_arch_does_not_reach_kernel ______
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75ccca9e2150>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74c9fb3d9700>
 
     @pytest.mark.core_model
     @pytest.mark.cpu
@@ -15887,26 +15887,26 @@ E           FileNotFoundError: Cannot find a build variant for this system in ke
 E           
 E           torch-stable-abi210-cu128-x86_64-linux: backend (cu128) does not match selected backend (rocm715)
 E           torch-stable-abi210-cu128-aarch64-linux: CPU (aarch64) does not match system CPU (x86_64)
-E           torch-stable-abi210-cu126-aarch64-linux: CPU (aarch64) does not match system CPU (x86_64)
 E           torch-stable-abi210-cu126-x86_64-linux: backend (cu126) does not match selected backend (rocm715)
+E           torch-stable-abi210-cu126-aarch64-linux: CPU (aarch64) does not match system CPU (x86_64)
 E           torch-stable-abi210-cu134-x86_64-linux: backend (cu134) does not match selected backend (rocm715)
 E           torch-stable-abi210-cu134-aarch64-linux: CPU (aarch64) does not match system CPU (x86_64)
-E           torch-stable-abi210-cu132-aarch64-linux: CPU (aarch64) does not match system CPU (x86_64)
 E           torch-stable-abi210-cu132-x86_64-linux: backend (cu132) does not match selected backend (rocm715)
-E           torch-stable-abi210-cu130-aarch64-linux: CPU (aarch64) does not match system CPU (x86_64)
+E           torch-stable-abi210-cu132-aarch64-linux: CPU (aarch64) does not match system CPU (x86_64)
 E           torch-stable-abi210-cu130-x86_64-linux: backend (cu130) does not match selected backend (rocm715)
-E           torch212-xpu20253-x86_64-linux: Torch version (2.12) does not match environment Torch version (2.13)
-E           torch211-xpu20253-x86_64-linux: Torch version (2.11) does not match environment Torch version (2.13)
+E           torch-stable-abi210-cu130-aarch64-linux: CPU (aarch64) does not match system CPU (x86_64)
 E           torch210-xpu20253-x86_64-linux: Torch version (2.10) does not match environment Torch version (2.13)
-E           torch215-xpu20261-x86_64-linux: Torch version (2.15) does not match environment Torch version (2.13)
+E           torch211-xpu20253-x86_64-linux: Torch version (2.11) does not match environment Torch version (2.13)
+E           torch212-xpu20253-x86_64-linux: Torch version (2.12) does not match environment Torch version (2.13)
 E           torch214-xpu20261-x86_64-linux: Torch version (2.14) does not match environment Torch version (2.13)
-E           torch213-cpu-x86_64-linux: backend (cpu) does not match selected backend (rocm715)
-E           torch213-xpu20260-x86_64-linux: backend (xpu20260) does not match selected backend (rocm715)
-E           torch212-cpu-x86_64-linux: Torch version (2.12) does not match environment Torch version (2.13)
+E           torch215-xpu20261-x86_64-linux: Torch version (2.15) does not match environment Torch version (2.13)
+E           torch215-cpu-x86_64-linux: Torch version (2.15) does not match environment Torch version (2.13)
 E           torch214-cpu-x86_64-linux: Torch version (2.14) does not match environment Torch version (2.13)
 E           torch210-cpu-x86_64-linux: Torch version (2.10) does not match environment Torch version (2.13)
+E           torch213-xpu20260-x86_64-linux: backend (xpu20260) does not match selected backend (rocm715)
+E           torch213-cpu-x86_64-linux: backend (cpu) does not match selected backend (rocm715)
 E           torch211-cpu-x86_64-linux: Torch version (2.11) does not match environment Torch version (2.13)
-E           torch215-cpu-x86_64-linux: Torch version (2.15) does not match environment Torch version (2.13)
+E           torch212-cpu-x86_64-linux: Torch version (2.12) does not match environment Torch version (2.13)
 
 ../build-sparge/pydeps312/kernels/utils.py:296: FileNotFoundError
 
@@ -16240,7 +16240,7 @@ ___________________ test_ring_sp_with_skip_softmax_rejected ____________________
 tests/diffusion/attention/test_trtllm_attn.py:233: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = namespace(attention=<vllm_omni.diffusion.attention.backends.trtllm_attn.TrtllmAttentionImpl object at 0x75cdfc39fe00>, ring_runner=None)
+self = namespace(attention=<vllm_omni.diffusion.attention.backends.trtllm_attn.TrtllmAttentionImpl object at 0x74c9cc35b230>, ring_runner=None)
 query = None, key = None, value = None, attn_metadata = None
 
     def _run_ring_attention(self, query, key, value, attn_metadata):
@@ -16255,7 +16255,7 @@ vllm_omni/diffusion/attention/layer.py:1947: AttributeError
 --- Running test: test_ring_sp_with_skip_softmax_rejected
 ____________ test_forward_packed_serves_trtllm_with_the_row_layout _____________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75ccb4f19d30>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74c9bd2115b0>
 
     @hardware_test(res={"cuda": "RTX5090"}, num_cards=1)
     def test_forward_packed_serves_trtllm_with_the_row_layout(monkeypatch):
@@ -16302,7 +16302,7 @@ vllm_omni/diffusion/attention/layer.py:1905: in effective_attention
            ^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Attention' object has no attribute '_modules'") raised in repr()] Attention object at 0x75ccb4f1ba40>
+self = <[AttributeError("'Attention' object has no attribute '_modules'") raised in repr()] Attention object at 0x74c9bd213d70>
 name = 'attention'
 
     def __getattr__(self, name: str) -> Union[Tensor, "Module"]:
@@ -16428,7 +16428,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
               ^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <torch.multiprocessing.spawn.ProcessContext object at 0x75ccb4bcce00>
+self = <torch.multiprocessing.spawn.ProcessContext object at 0x74c9bc144b60>
 timeout = None, grace_period = None
 
     def join(self, timeout: float | None = None, grace_period: float | None = None):
@@ -16578,9 +16578,9 @@ Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
 [aiter] import [module_aiter_core] under /usr/local/lib/python3.12/dist-packages/aiter/jit/module_aiter_core.so
 FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
 FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
-W1206 04:36:37.631000 242350 torch/multiprocessing/spawn.py:165] Terminating process 265861 via signal SIGTERM
+W1206 05:14:49.591000 278295 torch/multiprocessing/spawn.py:165] Terminating process 301803 via signal SIGTERM
 ------------------------------ Captured log call -------------------------------
-WARNING  torch.multiprocessing.spawn:spawn.py:165 Terminating process 265861 via signal SIGTERM
+WARNING  torch.multiprocessing.spawn:spawn.py:165 Terminating process 301803 via signal SIGTERM
 =============================== warnings summary ===============================
 ../../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 14 warnings
   /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
@@ -16779,4 +16779,4 @@ FAILED tests/diffusion/attention/test_ring_xpu_lse.py::test_xpu_ring_kernel_merg
 FAILED tests/diffusion/attention/test_trtllm_attn.py::test_ring_sp_with_skip_softmax_rejected
 FAILED tests/diffusion/attention/test_trtllm_attn.py::test_forward_packed_serves_trtllm_with_the_row_layout
 FAILED tests/diffusion/attention/test_ulysses_uaa.py::test_ulysses_uaa_2d_mask_layout_matches_baseline[global]
-140 failed, 1636 passed, 252 skipped, 32 warnings in 327.06s (0:05:27)
+140 failed, 1638 passed, 252 skipped, 32 warnings in 328.37s (0:05:28)
