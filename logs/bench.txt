@@ -1,3 +1,5 @@
+vllm-omni commit: e53d7de1a4e7d11ecc489f1df3dde462923e1c27
+HIP_VISIBLE_DEVICES=4
 /home/user/vllm-omni/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
 This typically happens in development mode before building.
 Using fallback version 'dev'.
@@ -7,7 +9,7 @@ Failed to import from vllm._C_stable_libtorch with ImportError('libcudart.so.13:
 Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vllm._rocm_C'")
 Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
 [aiter] import [module_aiter_core] under /usr/local/lib/python3.12/dist-packages/aiter/jit/module_aiter_core.so
-Host: redacted
+Host: redacted-host
 GPU: AMD Instinct MI355X
 Torch: 2.13.0+rocm10.0.0
 Shape (B,S,H,D): (1, 32760, 12, 128)
@@ -15,7 +17,7 @@ Dtype: bf16
 Scale: 0.08838834764831845
 Top-k sweep: [0.1, 0.25, 0.5, 0.75, 1.0]
 SPARGE tiling: q_tile_override=256, q_block_tokens=256, k_block_tokens=64
-W1206 03:52:47.185188  173348 queue_controller.cpp:170] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 761739792 (priority and CU-mask from the descriptor are not preserved)
+W1206 04:19:53.072711  239695 queue_controller.cpp:170] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 389490368 (priority and CU-mask from the descriptor are not preserved)
 topk=0.1: selected=0.099609, blocks/row=51.000
 topk=0.25: selected=0.250000, blocks/row=128.000
 topk=0.5: selected=0.500000, blocks/row=256.000
@@ -24,64 +26,64 @@ topk=1: selected=1.000000, blocks/row=512.000
 Dense-equivalent work/call: 6.593849 TFLOP
 Round 1/3
 Benchmarking sparge_topk_0.5
-  sparge_topk_0.5: event=4.722 ms wall=4.726 ms
+  sparge_topk_0.5: event=4.719 ms wall=4.723 ms
 Benchmarking sparge_topk_0.1
-  sparge_topk_0.1: event=1.308 ms wall=1.309 ms
+  sparge_topk_0.1: event=1.311 ms wall=1.312 ms
 Benchmarking dense_flash_kernel
 [aiter] import [module_fmha_v3_varlen_fwd] under /usr/local/lib/python3.12/dist-packages/aiter/jit/module_fmha_v3_varlen_fwd.so
 [aiter] type hints mismatch, override to --> fmha_v3_varlen_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, cu_seqlens_q: torch.Tensor, cu_seqlens_k: torch.Tensor, max_seqlen_q: int, max_seqlen_k: int, min_seqlen_q: int, dropout_p: float, softmax_scale: float, logits_soft_cap: float, zero_tensors: bool, is_causal: bool, window_size_left: int, window_size_right: int, return_softmax_lse: bool, return_dropout_randval: bool, how_v3_bf16_cvt: int, out: Optional[torch.Tensor] = None, block_table: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, q_descale: Optional[torch.Tensor] = None, k_descale: Optional[torch.Tensor] = None, v_descale: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None, cu_seqlens_q_padded: Optional[torch.Tensor] = None, cu_seqlens_k_padded: Optional[torch.Tensor] = None) -> List[torch.Tensor]
 [aiter] LoadKernel: _ZN5aiter25fmha_fwd_hd128_bf16_groupE hsaco: /usr/local/lib/python3.12/dist-packages/aiter_meta/hsa//gfx950/fmha_v3_fwd/fwd_hd128_bf16_group.co
-  dense_flash_kernel: event=6.602 ms wall=6.604 ms
+  dense_flash_kernel: event=6.593 ms wall=6.595 ms
 Benchmarking dense_flash_backend
 [aiter] import [module_fmha_v3_fwd] under /usr/local/lib/python3.12/dist-packages/aiter/jit/module_fmha_v3_fwd.so
 [aiter] type hints mismatch, override to --> fmha_v3_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, return_softmax_lse: bool, return_dropout_randval: bool, how_v3_bf16_cvt: int, out: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, q_descale: Optional[torch.Tensor] = None, k_descale: Optional[torch.Tensor] = None, v_descale: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> List[torch.Tensor]
 [aiter] LoadKernel: _ZN5aiter19fmha_fwd_hd128_bf16E hsaco: /usr/local/lib/python3.12/dist-packages/aiter_meta/hsa//gfx950/fmha_v3_fwd/fwd_hd128_bf16.co
-  dense_flash_backend: event=6.592 ms wall=6.594 ms
+  dense_flash_backend: event=6.589 ms wall=6.590 ms
 Benchmarking sparge_topk_0.75
-  sparge_topk_0.75: event=6.838 ms wall=6.839 ms
+  sparge_topk_0.75: event=6.836 ms wall=6.838 ms
 Benchmarking sparge_topk_0.25
-  sparge_topk_0.25: event=2.595 ms wall=2.596 ms
+  sparge_topk_0.25: event=2.594 ms wall=2.595 ms
 Benchmarking sparge_topk_1
-  sparge_topk_1: event=8.944 ms wall=8.945 ms
+  sparge_topk_1: event=8.936 ms wall=8.937 ms
 Round 2/3
 Benchmarking sparge_topk_0.25
-  sparge_topk_0.25: event=2.599 ms wall=2.600 ms
+  sparge_topk_0.25: event=2.593 ms wall=2.594 ms
 Benchmarking sparge_topk_1
-  sparge_topk_1: event=8.933 ms wall=8.934 ms
+  sparge_topk_1: event=8.939 ms wall=8.940 ms
 Benchmarking sparge_topk_0.75
-  sparge_topk_0.75: event=6.855 ms wall=6.856 ms
+  sparge_topk_0.75: event=6.847 ms wall=6.848 ms
 Benchmarking sparge_topk_0.1
-  sparge_topk_0.1: event=1.309 ms wall=1.310 ms
+  sparge_topk_0.1: event=1.312 ms wall=1.313 ms
 Benchmarking dense_flash_backend
-  dense_flash_backend: event=6.603 ms wall=6.604 ms
+  dense_flash_backend: event=6.608 ms wall=6.609 ms
 Benchmarking sparge_topk_0.5
-  sparge_topk_0.5: event=4.743 ms wall=4.744 ms
+  sparge_topk_0.5: event=4.727 ms wall=4.728 ms
 Benchmarking dense_flash_kernel
-  dense_flash_kernel: event=6.607 ms wall=6.609 ms
+  dense_flash_kernel: event=6.612 ms wall=6.613 ms
 Round 3/3
 Benchmarking sparge_topk_0.1
-  sparge_topk_0.1: event=1.306 ms wall=1.307 ms
+  sparge_topk_0.1: event=1.306 ms wall=1.308 ms
 Benchmarking sparge_topk_0.25
-  sparge_topk_0.25: event=2.604 ms wall=2.606 ms
+  sparge_topk_0.25: event=2.590 ms wall=2.591 ms
 Benchmarking dense_flash_kernel
-  dense_flash_kernel: event=6.605 ms wall=6.606 ms
+  dense_flash_kernel: event=6.615 ms wall=6.616 ms
 Benchmarking sparge_topk_0.5
-  sparge_topk_0.5: event=4.744 ms wall=4.745 ms
+  sparge_topk_0.5: event=4.733 ms wall=4.734 ms
 Benchmarking sparge_topk_0.75
-  sparge_topk_0.75: event=6.876 ms wall=6.877 ms
+  sparge_topk_0.75: event=6.845 ms wall=6.847 ms
 Benchmarking dense_flash_backend
-  dense_flash_backend: event=6.605 ms wall=6.606 ms
+  dense_flash_backend: event=6.613 ms wall=6.614 ms
 Benchmarking sparge_topk_1
-  sparge_topk_1: event=8.951 ms wall=8.953 ms
+  sparge_topk_1: event=8.934 ms wall=8.935 ms
 
 Summary (event time; full SPARGE path includes preprocessing)
 mode                         topk  selected  latency_ms  dense-eq TOPS  exec TOPS  speedup
-dense_flash_backend         1.000   1.00000       6.603        998.644    998.644    1.000
-dense_flash_kernel          1.000   1.00000       6.605        998.358    998.358    1.000
-sparge_full_backend         0.100   0.09961       1.308       5041.585    502.189    5.048
-sparge_full_backend         0.250   0.25000       2.599       2537.548    634.387    2.541
-sparge_full_backend         0.500   0.50000       4.743       1390.183    695.091    1.392
-sparge_full_backend         0.750   0.75000       6.855        961.886    721.415    0.963
-sparge_full_backend         1.000   1.00000       8.944        737.242    737.242    0.738
+dense_flash_backend         1.000   1.00000       6.608        997.882    997.882    1.000
+dense_flash_kernel          1.000   1.00000       6.612        997.302    997.302    0.999
+sparge_full_backend         0.100   0.09961       1.311       5030.449    501.080    5.041
+sparge_full_backend         0.250   0.25000       2.593       2543.120    635.780    2.549
+sparge_full_backend         0.500   0.50000       4.727       1395.010    697.505    1.398
+sparge_full_backend         0.750   0.75000       6.845        963.249    722.436    0.965
+sparge_full_backend         1.000   1.00000       8.936        737.905    737.905    0.739
 
 Saved: /home/user/vllm-omni/benchmarks/kernels/results/bench_sparge_attn.json

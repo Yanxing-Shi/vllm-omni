@@ -1,4 +1,5 @@
 default_r1: frames=81 PSNR vs sdpa_r1 mean=138.13 dB min=138.13 dB
+default_r2: frames=81 PSNR vs sdpa_r1 mean=138.13 dB min=138.13 dB
 sdpa_r2: frames=81 PSNR vs sdpa_r1 mean=138.13 dB min=138.13 dB
 sparge_100_r1: frames=81 PSNR vs sdpa_r1 mean=24.66 dB min=24.54 dB
 sparge_100_r2: frames=81 PSNR vs sdpa_r1 mean=24.66 dB min=24.54 dB
