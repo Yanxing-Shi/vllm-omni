@@ -1,0 +1,94 @@
+vllm-omni commit: a39dda8bc00cca4b7f24a0fe9293791192ed08f1
+HIP_VISIBLE_DEVICES=4
+attention config: {"default":{"backend":"TORCH_SDPA"}}
+/home/user/vllm-omni/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+Failed to import from vllm._C_stable_libtorch with ImportError('libcudart.so.13: cannot open shared object file: No such file or directory')
+Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vllm._rocm_C'")
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+[aiter] import [module_aiter_core] under /usr/local/lib/python3.12/dist-packages/aiter/jit/module_aiter_core.so
+FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+[W1206 03:48:29.618332516 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:53567 (errno: 97 - Address family not supported by protocol).
+[W1206 03:48:29.620692154 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:53567 (errno: 97 - Address family not supported by protocol).
+[W1206 03:48:29.621450917 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:53567 (errno: 97 - Address family not supported by protocol).
+Loading weights:   0%|          | 0/242 [00:00<?, ?it/s]W1206 03:48:30.349111  165704 queue_controller.cpp:170] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 1005462144 (priority and CU-mask from the descriptor are not preserved)
+Loading weights:   3%|▎         | 8/242 [00:00<00:03, 63.89it/s]Loading weights:  12%|█▏        | 29/242 [00:00<00:01, 140.75it/s]Loading weights:  19%|█▉        | 47/242 [00:00<00:01, 149.28it/s]Loading weights:  28%|██▊       | 67/242 [00:00<00:01, 161.98it/s]Loading weights:  36%|███▌      | 87/242 [00:00<00:00, 173.01it/s]Loading weights:  45%|████▍     | 108/242 [00:00<00:00, 182.28it/s]Loading weights:  52%|█████▏    | 127/242 [00:00<00:00, 168.43it/s]Loading weights:  60%|█████▉    | 145/242 [00:00<00:00, 170.75it/s]Loading weights:  67%|██████▋   | 163/242 [00:01<00:00, 152.18it/s]Loading weights:  74%|███████▍  | 179/242 [00:01<00:00, 136.64it/s]Loading weights:  81%|████████  | 195/242 [00:01<00:00, 140.74it/s]Loading weights:  87%|████████▋ | 210/242 [00:01<00:00, 132.49it/s]Loading weights:  93%|█████████▎| 225/242 [00:01<00:00, 134.72it/s]Loading weights:  99%|█████████▉| 239/242 [00:01<00:00, 124.01it/s]Loading weights: 100%|██████████| 242/242 [00:01<00:00, 125.49it/s]
+Pipeline declares 'transformer_2' as offloadable but the attribute does not exist or is None
+Multi-thread loading shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  3.23it/s]
+Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  3.23it/s]
+
+Pipeline declares 'transformer_2' as offloadable but the attribute does not exist or is None
+NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+boundary_ratio is required for T2V generation. using default value 0.875
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:04<00:04,  4.44s/it]100%|██████████| 2/2 [00:04<00:00,  2.23s/it]
+
+============================================================
+Generation Configuration:
+  Model: /home/user/models/Wan2.1-T2V-1.3B-Diffusers
+  Inference steps: 50
+  Frames: 81
+  Parallel configuration: ulysses_degree=1, ring_degree=1, cfg_parallel_size=1, tensor_parallel_size=1, vae_patch_parallel_size=1, pipeline_parallel_size=1, enable_expert_parallel=False
+  Video size: 832x480
+============================================================
+
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]boundary_ratio is required for T2V generation. using default value 0.875
+
+  0%|          | 0/50 [00:00<?, ?it/s][A
+  2%|▏         | 1/50 [00:00<00:29,  1.66it/s][A
+  4%|▍         | 2/50 [00:01<00:28,  1.66it/s][A
+  6%|▌         | 3/50 [00:01<00:29,  1.60it/s][A
+  8%|▊         | 4/50 [00:02<00:28,  1.61it/s][A
+ 10%|█         | 5/50 [00:03<00:27,  1.63it/s][A
+ 12%|█▏        | 6/50 [00:03<00:28,  1.56it/s][A
+ 14%|█▍        | 7/50 [00:04<00:27,  1.59it/s][A
+ 16%|█▌        | 8/50 [00:05<00:26,  1.56it/s][A
+ 18%|█▊        | 9/50 [00:05<00:26,  1.57it/s][A
+ 20%|██        | 10/50 [00:06<00:25,  1.54it/s][A
+ 22%|██▏       | 11/50 [00:07<00:25,  1.51it/s][A
+ 24%|██▍       | 12/50 [00:07<00:25,  1.50it/s][A
+ 26%|██▌       | 13/50 [00:08<00:24,  1.50it/s][A
+ 28%|██▊       | 14/50 [00:09<00:24,  1.49it/s][A
+ 30%|███       | 15/50 [00:09<00:23,  1.49it/s][A
+ 32%|███▏      | 16/50 [00:10<00:22,  1.48it/s][A
+ 34%|███▍      | 17/50 [00:11<00:22,  1.47it/s][A
+ 36%|███▌      | 18/50 [00:11<00:21,  1.47it/s][A
+ 38%|███▊      | 19/50 [00:12<00:21,  1.47it/s][A
+ 40%|████      | 20/50 [00:13<00:20,  1.47it/s][A
+ 42%|████▏     | 21/50 [00:13<00:19,  1.47it/s][A
+ 44%|████▍     | 22/50 [00:14<00:19,  1.47it/s][A
+ 46%|████▌     | 23/50 [00:15<00:18,  1.47it/s][A
+ 48%|████▊     | 24/50 [00:15<00:17,  1.48it/s][A
+ 50%|█████     | 25/50 [00:16<00:16,  1.53it/s][A
+ 52%|█████▏    | 26/50 [00:17<00:15,  1.56it/s][A
+ 54%|█████▍    | 27/50 [00:17<00:14,  1.59it/s][A
+ 56%|█████▌    | 28/50 [00:18<00:13,  1.61it/s][A
+ 58%|█████▊    | 29/50 [00:18<00:13,  1.61it/s][A
+ 60%|██████    | 30/50 [00:19<00:12,  1.63it/s][A
+ 62%|██████▏   | 31/50 [00:20<00:11,  1.64it/s][A
+ 64%|██████▍   | 32/50 [00:20<00:10,  1.64it/s][A
+ 66%|██████▌   | 33/50 [00:21<00:10,  1.65it/s][A
+ 68%|██████▊   | 34/50 [00:21<00:09,  1.65it/s][A
+ 70%|███████   | 35/50 [00:22<00:09,  1.66it/s][A
+ 72%|███████▏  | 36/50 [00:23<00:08,  1.65it/s][A
+ 74%|███████▍  | 37/50 [00:23<00:07,  1.65it/s][A
+ 76%|███████▌  | 38/50 [00:24<00:07,  1.65it/s][A
+ 78%|███████▊  | 39/50 [00:24<00:06,  1.65it/s][A
+ 80%|████████  | 40/50 [00:25<00:06,  1.58it/s][A
+ 82%|████████▏ | 41/50 [00:26<00:05,  1.60it/s][A
+ 84%|████████▍ | 42/50 [00:26<00:05,  1.58it/s][A
+ 86%|████████▌ | 43/50 [00:27<00:04,  1.57it/s][A
+ 88%|████████▊ | 44/50 [00:28<00:03,  1.54it/s][A
+ 90%|█████████ | 45/50 [00:28<00:03,  1.51it/s][A
+ 92%|█████████▏| 46/50 [00:29<00:02,  1.50it/s][A
+ 94%|█████████▍| 47/50 [00:30<00:02,  1.50it/s][A
+ 96%|█████████▌| 48/50 [00:30<00:01,  1.49it/s][A
+ 98%|█████████▊| 49/50 [00:31<00:00,  1.48it/s][A
+100%|██████████| 50/50 [00:32<00:00,  1.48it/s][A100%|██████████| 50/50 [00:32<00:00,  1.55it/s]
+Processed prompts: 100%|██████████| 1/1 [00:34<00:00, 34.47s/it]Processed prompts: 100%|██████████| 1/1 [00:34<00:00, 34.47s/it]
+Total generation time: 34.4742 seconds (34474.22 ms)
+Worker peak GPU memory (reserved): 21234.00 MiB (20.74 GiB)
+Saved generated video to sdpa_r2.mp4

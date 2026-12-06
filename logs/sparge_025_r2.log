@@ -1,0 +1,94 @@
+vllm-omni commit: a39dda8bc00cca4b7f24a0fe9293791192ed08f1
+HIP_VISIBLE_DEVICES=4
+attention config: {"per_role":{"self":{"backend":"SPARGE_ATTN","sparge":{"topk":0.25}},"cross":{"backend":"TORCH_SDPA"}}}
+/home/user/vllm-omni/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+Failed to import from vllm._C_stable_libtorch with ImportError('libcudart.so.13: cannot open shared object file: No such file or directory')
+Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vllm._rocm_C'")
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+[aiter] import [module_aiter_core] under /usr/local/lib/python3.12/dist-packages/aiter/jit/module_aiter_core.so
+FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+[W1206 03:51:52.526723191 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:57045 (errno: 97 - Address family not supported by protocol).
+[W1206 03:51:52.528635144 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:57045 (errno: 97 - Address family not supported by protocol).
+[W1206 03:51:52.529519496 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:57045 (errno: 97 - Address family not supported by protocol).
+Loading weights:   0%|          | 0/242 [00:00<?, ?it/s]W1206 03:51:54.807274  171394 queue_controller.cpp:170] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 1035954928 (priority and CU-mask from the descriptor are not preserved)
+Loading weights:   0%|          | 1/242 [00:00<00:27,  8.63it/s]Loading weights:   3%|▎         | 8/242 [00:00<00:06, 38.37it/s]Loading weights:   6%|▌         | 15/242 [00:00<00:04, 49.64it/s]Loading weights:   8%|▊         | 20/242 [00:00<00:04, 47.79it/s]Loading weights:  11%|█         | 27/242 [00:00<00:04, 53.10it/s]Loading weights:  14%|█▎        | 33/242 [00:00<00:03, 52.49it/s]Loading weights:  16%|█▌        | 39/242 [00:00<00:03, 51.90it/s]Loading weights:  20%|█▉        | 48/242 [00:00<00:03, 61.36it/s]Loading weights:  24%|██▍       | 58/242 [00:01<00:02, 68.21it/s]Loading weights:  28%|██▊       | 68/242 [00:01<00:02, 72.74it/s]Loading weights:  32%|███▏      | 78/242 [00:01<00:02, 74.82it/s]Loading weights:  36%|███▋      | 88/242 [00:01<00:02, 76.47it/s]Loading weights:  40%|████      | 98/242 [00:01<00:01, 79.30it/s]Loading weights:  45%|████▍     | 108/242 [00:01<00:01, 84.34it/s]Loading weights:  49%|████▉     | 119/242 [00:01<00:01, 87.27it/s]Loading weights:  57%|█████▋    | 137/242 [00:01<00:00, 109.28it/s]Loading weights:  65%|██████▍   | 157/242 [00:01<00:00, 128.76it/s]Loading weights:  73%|███████▎  | 177/242 [00:02<00:00, 144.07it/s]Loading weights:  81%|████████  | 195/242 [00:02<00:00, 153.59it/s]Loading weights:  88%|████████▊ | 212/242 [00:02<00:00, 156.57it/s]Loading weights:  94%|█████████▍| 228/242 [00:02<00:00, 153.16it/s]Loading weights: 100%|██████████| 242/242 [00:02<00:00, 85.72it/s] 
+Pipeline declares 'transformer_2' as offloadable but the attribute does not exist or is None
+Multi-thread loading shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  3.83it/s]
+Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  3.82it/s]
+
+Pipeline declares 'transformer_2' as offloadable but the attribute does not exist or is None
+NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+boundary_ratio is required for T2V generation. using default value 0.875
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:04<00:04,  4.03s/it]100%|██████████| 2/2 [00:04<00:00,  2.03s/it]
+
+============================================================
+Generation Configuration:
+  Model: /home/user/models/Wan2.1-T2V-1.3B-Diffusers
+  Inference steps: 50
+  Frames: 81
+  Parallel configuration: ulysses_degree=1, ring_degree=1, cfg_parallel_size=1, tensor_parallel_size=1, vae_patch_parallel_size=1, pipeline_parallel_size=1, enable_expert_parallel=False
+  Video size: 832x480
+============================================================
+
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]boundary_ratio is required for T2V generation. using default value 0.875
+
+  0%|          | 0/50 [00:00<?, ?it/s][A
+  2%|▏         | 1/50 [00:00<00:17,  2.72it/s][A
+  4%|▍         | 2/50 [00:00<00:17,  2.73it/s][A
+  6%|▌         | 3/50 [00:01<00:18,  2.56it/s][A
+  8%|▊         | 4/50 [00:01<00:17,  2.62it/s][A
+ 10%|█         | 5/50 [00:01<00:16,  2.66it/s][A
+ 12%|█▏        | 6/50 [00:02<00:16,  2.68it/s][A
+ 14%|█▍        | 7/50 [00:02<00:15,  2.69it/s][A
+ 16%|█▌        | 8/50 [00:02<00:15,  2.71it/s][A
+ 18%|█▊        | 9/50 [00:03<00:15,  2.70it/s][A
+ 20%|██        | 10/50 [00:03<00:14,  2.70it/s][A
+ 22%|██▏       | 11/50 [00:04<00:14,  2.68it/s][A
+ 24%|██▍       | 12/50 [00:04<00:14,  2.69it/s][A
+ 26%|██▌       | 13/50 [00:04<00:13,  2.70it/s][A
+ 28%|██▊       | 14/50 [00:05<00:13,  2.69it/s][A
+ 30%|███       | 15/50 [00:05<00:13,  2.51it/s][A
+ 32%|███▏      | 16/50 [00:06<00:13,  2.57it/s][A
+ 34%|███▍      | 17/50 [00:06<00:13,  2.53it/s][A
+ 36%|███▌      | 18/50 [00:06<00:12,  2.58it/s][A
+ 38%|███▊      | 19/50 [00:07<00:12,  2.51it/s][A
+ 40%|████      | 20/50 [00:07<00:12,  2.38it/s][A
+ 42%|████▏     | 21/50 [00:08<00:12,  2.31it/s][A
+ 44%|████▍     | 22/50 [00:08<00:12,  2.23it/s][A
+ 46%|████▌     | 23/50 [00:09<00:12,  2.20it/s][A
+ 48%|████▊     | 24/50 [00:09<00:12,  2.16it/s][A
+ 50%|█████     | 25/50 [00:10<00:11,  2.13it/s][A
+ 52%|█████▏    | 26/50 [00:10<00:11,  2.13it/s][A
+ 54%|█████▍    | 27/50 [00:11<00:10,  2.16it/s][A
+ 56%|█████▌    | 28/50 [00:11<00:09,  2.30it/s][A
+ 58%|█████▊    | 29/50 [00:11<00:08,  2.41it/s][A
+ 60%|██████    | 30/50 [00:12<00:08,  2.49it/s][A
+ 62%|██████▏   | 31/50 [00:12<00:07,  2.55it/s][A
+ 64%|██████▍   | 32/50 [00:12<00:06,  2.59it/s][A
+ 66%|██████▌   | 33/50 [00:13<00:06,  2.63it/s][A
+ 68%|██████▊   | 34/50 [00:13<00:06,  2.66it/s][A
+ 70%|███████   | 35/50 [00:13<00:05,  2.64it/s][A
+ 72%|███████▏  | 36/50 [00:14<00:05,  2.66it/s][A
+ 74%|███████▍  | 37/50 [00:14<00:04,  2.68it/s][A
+ 76%|███████▌  | 38/50 [00:15<00:04,  2.69it/s][A
+ 78%|███████▊  | 39/50 [00:15<00:04,  2.70it/s][A
+ 80%|████████  | 40/50 [00:15<00:03,  2.71it/s][A
+ 82%|████████▏ | 41/50 [00:16<00:03,  2.72it/s][A
+ 84%|████████▍ | 42/50 [00:16<00:02,  2.72it/s][A
+ 86%|████████▌ | 43/50 [00:16<00:02,  2.72it/s][A
+ 88%|████████▊ | 44/50 [00:17<00:02,  2.72it/s][A
+ 90%|█████████ | 45/50 [00:17<00:01,  2.72it/s][A
+ 92%|█████████▏| 46/50 [00:18<00:01,  2.71it/s][A
+ 94%|█████████▍| 47/50 [00:18<00:01,  2.71it/s][A
+ 96%|█████████▌| 48/50 [00:18<00:00,  2.72it/s][A
+ 98%|█████████▊| 49/50 [00:19<00:00,  2.72it/s][A
+100%|██████████| 50/50 [00:19<00:00,  2.72it/s][A100%|██████████| 50/50 [00:19<00:00,  2.56it/s]
+Processed prompts: 100%|██████████| 1/1 [00:20<00:00, 20.88s/it]Processed prompts: 100%|██████████| 1/1 [00:20<00:00, 20.88s/it]
+Total generation time: 20.8820 seconds (20881.97 ms)
+Worker peak GPU memory (reserved): 21234.00 MiB (20.74 GiB)
+Saved generated video to sparge_025_r2.mp4

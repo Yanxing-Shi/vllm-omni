@@ -39,13 +39,13 @@
       "selected_ratio": 0.5,
       "sparsity_ratio": 0.5,
       "selected_blocks_per_row": 256.0,
-      "event_ms": 4.736498260498047,
-      "event_min_ms": 4.709064483642578,
-      "event_max_ms": 4.741736602783203,
-      "wall_ms": 4.737690297770314,
-      "dense_equiv_tops": 1392.1358294147565,
-      "executed_tops": 696.0679147073782,
-      "speedup_vs_dense_backend": 1.3975081114193222
+      "event_ms": 4.743152618408203,
+      "event_min_ms": 4.721868896484375,
+      "event_max_ms": 4.744393157958984,
+      "wall_ms": 4.744320048484951,
+      "dense_equiv_tops": 1390.182746557476,
+      "executed_tops": 695.091373278738,
+      "speedup_vs_dense_backend": 1.392070060134037
     },
     "sparge_topk_0.1": {
       "mode": "sparge_full_backend",
@@ -53,13 +53,13 @@
       "selected_ratio": 0.099609375,
       "sparsity_ratio": 0.900390625,
       "selected_blocks_per_row": 51.0,
-      "event_ms": 1.3083799362182618,
-      "event_min_ms": 1.3079799652099608,
-      "event_max_ms": 1.3095979690551758,
-      "wall_ms": 1.309620900428854,
-      "dense_equiv_tops": 5039.7050213555285,
-      "executed_tops": 502.0018673615858,
-      "speedup_vs_dense_backend": 5.059153351053307
+      "event_ms": 1.3078920364379882,
+      "event_min_ms": 1.3061100006103517,
+      "event_max_ms": 1.3092061042785645,
+      "wall_ms": 1.3091918488498777,
+      "dense_equiv_tops": 5041.585047308787,
+      "executed_tops": 502.18913557177365,
+      "speedup_vs_dense_backend": 5.048429508535725
     },
     "dense_flash_kernel": {
       "mode": "dense_flash_kernel",
@@ -67,13 +67,13 @@
       "selected_ratio": 1.0,
       "sparsity_ratio": null,
       "selected_blocks_per_row": null,
-      "event_ms": 6.622956085205078,
-      "event_min_ms": 6.619868469238281,
-      "event_max_ms": 6.624126434326172,
-      "wall_ms": 6.62456534919329,
-      "dense_equiv_tops": 995.6051119121717,
-      "executed_tops": 995.6051119121717,
-      "speedup_vs_dense_backend": 0.9994471733787084
+      "event_ms": 6.6046913146972654,
+      "event_min_ms": 6.602217102050782,
+      "event_max_ms": 6.607327270507812,
+      "wall_ms": 6.605794350616634,
+      "dense_equiv_tops": 998.3583819771958,
+      "executed_tops": 998.3583819771958,
+      "speedup_vs_dense_backend": 0.9997137543793098
     },
     "dense_flash_backend": {
       "mode": "dense_flash_backend",
@@ -81,12 +81,12 @@
       "selected_ratio": 1.0,
       "sparsity_ratio": null,
       "selected_blocks_per_row": null,
-      "event_ms": 6.619294738769531,
-      "event_min_ms": 6.606930541992187,
-      "event_max_ms": 6.622884368896484,
-      "wall_ms": 6.620549398940057,
-      "dense_equiv_tops": 996.1558133647541,
-      "executed_tops": 996.1558133647541,
+      "event_ms": 6.602800750732422,
+      "event_min_ms": 6.591984558105469,
+      "event_max_ms": 6.605051422119141,
+      "wall_ms": 6.604121348937042,
+      "dense_equiv_tops": 998.6442395173852,
+      "executed_tops": 998.6442395173852,
       "speedup_vs_dense_backend": 1.0
     },
     "sparge_topk_0.75": {
@@ -95,13 +95,13 @@
       "selected_ratio": 0.75,
       "sparsity_ratio": 0.25,
       "selected_blocks_per_row": 384.0,
-      "event_ms": 6.857644653320312,
-      "event_min_ms": 6.850144958496093,
-      "event_max_ms": 6.870127105712891,
-      "wall_ms": 6.858960702084005,
-      "dense_equiv_tops": 961.5326059811821,
-      "executed_tops": 721.1494544858865,
-      "speedup_vs_dense_backend": 0.9652431809170255
+      "event_ms": 6.855121612548828,
+      "event_min_ms": 6.8377532958984375,
+      "event_max_ms": 6.8760498046875,
+      "wall_ms": 6.856243999209255,
+      "dense_equiv_tops": 961.8864999170039,
+      "executed_tops": 721.414874937753,
+      "speedup_vs_dense_backend": 0.963192358053209
     },
     "sparge_topk_0.25": {
       "mode": "sparge_full_backend",
@@ -109,13 +109,13 @@
       "selected_ratio": 0.25,
       "sparsity_ratio": 0.75,
       "selected_blocks_per_row": 128.0,
-      "event_ms": 2.596221923828125,
-      "event_min_ms": 2.593489646911621,
-      "event_max_ms": 2.6031816482543944,
-      "wall_ms": 2.598214501631446,
-      "dense_equiv_tops": 2539.7863233037415,
-      "executed_tops": 634.9465808259354,
-      "speedup_vs_dense_backend": 2.549587413162813
+      "event_ms": 2.598512077331543,
+      "event_min_ms": 2.59521598815918,
+      "event_max_ms": 2.604163932800293,
+      "wall_ms": 2.5996463984483853,
+      "dense_equiv_tops": 2537.5479267240266,
+      "executed_tops": 634.3869816810067,
+      "speedup_vs_dense_backend": 2.5409929044905395
     },
     "sparge_topk_1": {
       "mode": "sparge_full_backend",
@@ -123,13 +123,13 @@
       "selected_ratio": 1.0,
       "sparsity_ratio": 0.0,
       "selected_blocks_per_row": 512.0,
-      "event_ms": 8.957149505615234,
-      "event_min_ms": 8.933370208740234,
-      "event_max_ms": 8.96712417602539,
-      "wall_ms": 8.9582838001661,
-      "dense_equiv_tops": 736.1548370121899,
-      "executed_tops": 736.1548370121899,
-      "speedup_vs_dense_backend": 0.7389956743068649
+      "event_ms": 8.943943786621094,
+      "event_min_ms": 8.932975769042969,
+      "event_max_ms": 8.951444244384765,
+      "wall_ms": 8.945145650068298,
+      "dense_equiv_tops": 737.2417684761714,
+      "executed_tops": 737.2417684761714,
+      "speedup_vs_dense_backend": 0.7382426486858404
     }
   }
 }
