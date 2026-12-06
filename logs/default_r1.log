@@ -11,15 +11,15 @@ Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vl
 Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
 [aiter] import [module_aiter_core] under /usr/local/lib/python3.12/dist-packages/aiter/jit/module_aiter_core.so
 FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
-[W1206 05:33:29.130265906 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:42615 (errno: 97 - Address family not supported by protocol).
-[W1206 05:33:29.131255036 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:42615 (errno: 97 - Address family not supported by protocol).
-[W1206 05:33:29.132083636 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:42615 (errno: 97 - Address family not supported by protocol).
-Loading weights:   0%|          | 0/242 [00:00<?, ?it/s]W1206 05:33:30.771528  314699 queue_controller.cpp:170] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 353608880 (priority and CU-mask from the descriptor are not preserved)
-Loading weights:   4%|▎         | 9/242 [00:00<00:02, 86.90it/s]Loading weights:  12%|█▏        | 28/242 [00:00<00:01, 144.67it/s]Loading weights:  19%|█▉        | 46/242 [00:00<00:01, 160.19it/s]Loading weights:  26%|██▌       | 63/242 [00:00<00:01, 159.61it/s]Loading weights:  34%|███▍      | 83/242 [00:00<00:00, 173.11it/s]Loading weights:  42%|████▏     | 101/242 [00:00<00:00, 171.47it/s]Loading weights:  49%|████▉     | 119/242 [00:00<00:00, 170.76it/s]Loading weights:  57%|█████▋    | 139/242 [00:00<00:00, 175.73it/s]Loading weights:  66%|██████▌   | 159/242 [00:00<00:00, 178.12it/s]Loading weights:  74%|███████▎  | 178/242 [00:01<00:00, 181.49it/s]Loading weights:  81%|████████▏ | 197/242 [00:01<00:00, 179.56it/s]Loading weights:  89%|████████▉ | 215/242 [00:01<00:00, 171.34it/s]Loading weights:  96%|█████████▋| 233/242 [00:01<00:00, 165.09it/s]Loading weights: 100%|██████████| 242/242 [00:01<00:00, 137.37it/s]
+[W1206 11:06:41.172020372 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:40695 (errno: 97 - Address family not supported by protocol).
+[W1206 11:06:41.173103521 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:40695 (errno: 97 - Address family not supported by protocol).
+[W1206 11:06:41.174998293 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:40695 (errno: 97 - Address family not supported by protocol).
+Loading weights:   0%|          | 0/242 [00:00<?, ?it/s]W1206 11:06:43.109401  350057 queue_controller.cpp:170] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 745594432 (priority and CU-mask from the descriptor are not preserved)
+Loading weights:   3%|▎         | 7/242 [00:00<00:05, 42.22it/s]Loading weights:  16%|█▌        | 39/242 [00:00<00:01, 161.07it/s]Loading weights:  24%|██▍       | 58/242 [00:00<00:01, 170.13it/s]Loading weights:  32%|███▏      | 77/242 [00:00<00:01, 162.26it/s]Loading weights:  40%|████      | 97/242 [00:00<00:00, 172.48it/s]Loading weights:  48%|████▊     | 115/242 [00:00<00:00, 171.50it/s]Loading weights:  55%|█████▍    | 133/242 [00:00<00:00, 156.26it/s]Loading weights:  62%|██████▏   | 150/242 [00:00<00:00, 144.21it/s]Loading weights:  68%|██████▊   | 165/242 [00:01<00:00, 139.72it/s]Loading weights:  74%|███████▍  | 180/242 [00:01<00:00, 135.12it/s]Loading weights:  81%|████████  | 195/242 [00:01<00:00, 136.28it/s]Loading weights:  86%|████████▋ | 209/242 [00:01<00:00, 128.62it/s]Loading weights:  93%|█████████▎| 225/242 [00:01<00:00, 134.88it/s]Loading weights:  99%|█████████▉| 239/242 [00:01<00:00, 133.62it/s]Loading weights: 100%|██████████| 242/242 [00:01<00:00, 121.89it/s]
 Pipeline declares 'transformer_2' as offloadable but the attribute does not exist or is None
 Multi-thread loading shards:   0% Completed | 0/2 [00:00<?, ?it/s]
-Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  3.12it/s]
-Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  3.11it/s]
+Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  4.42it/s]
+Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  4.42it/s]
 
 Pipeline declares 'transformer_2' as offloadable but the attribute does not exist or is None
 NVML init failed, will use profiling fallback: NVML Shared Library Not Found
@@ -27,7 +27,7 @@ boundary_ratio is required for T2V generation. using default value 0.875
   0%|          | 0/2 [00:00<?, ?it/s][aiter] import [module_fmha_v3_fwd] under /usr/local/lib/python3.12/dist-packages/aiter/jit/module_fmha_v3_fwd.so
 [aiter] type hints mismatch, override to --> fmha_v3_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, return_softmax_lse: bool, return_dropout_randval: bool, how_v3_bf16_cvt: int, out: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, q_descale: Optional[torch.Tensor] = None, k_descale: Optional[torch.Tensor] = None, v_descale: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> List[torch.Tensor]
 [aiter] LoadKernel: _ZN5aiter19fmha_fwd_hd128_bf16E hsaco: /usr/local/lib/python3.12/dist-packages/aiter_meta/hsa//gfx950/fmha_v3_fwd/fwd_hd128_bf16.co
- 50%|█████     | 1/2 [00:03<00:03,  3.31s/it]100%|██████████| 2/2 [00:03<00:00,  1.67s/it]
+ 50%|█████     | 1/2 [00:03<00:03,  3.37s/it]100%|██████████| 2/2 [00:03<00:00,  1.70s/it]
 
 ============================================================
 Generation Configuration:
@@ -41,16 +41,16 @@ Generation Configuration:
 Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]boundary_ratio is required for T2V generation. using default value 0.875
 
   0%|          | 0/50 [00:00<?, ?it/s][A
-  2%|▏         | 1/50 [00:00<00:29,  1.67it/s][A
-  4%|▍         | 2/50 [00:01<00:28,  1.67it/s][A
-  6%|▌         | 3/50 [00:01<00:29,  1.61it/s][A
-  8%|▊         | 4/50 [00:02<00:28,  1.63it/s][A
- 10%|█         | 5/50 [00:03<00:27,  1.64it/s][A
- 12%|█▏        | 6/50 [00:03<00:26,  1.65it/s][A
+  2%|▏         | 1/50 [00:00<00:29,  1.64it/s][A
+  4%|▍         | 2/50 [00:01<00:29,  1.65it/s][A
+  6%|▌         | 3/50 [00:01<00:29,  1.60it/s][A
+  8%|▊         | 4/50 [00:02<00:28,  1.62it/s][A
+ 10%|█         | 5/50 [00:03<00:27,  1.63it/s][A
+ 12%|█▏        | 6/50 [00:03<00:26,  1.64it/s][A
  14%|█▍        | 7/50 [00:04<00:26,  1.65it/s][A
- 16%|█▌        | 8/50 [00:04<00:25,  1.66it/s][A
- 18%|█▊        | 9/50 [00:05<00:24,  1.66it/s][A
- 20%|██        | 10/50 [00:06<00:24,  1.66it/s][A
+ 16%|█▌        | 8/50 [00:04<00:25,  1.65it/s][A
+ 18%|█▊        | 9/50 [00:05<00:24,  1.65it/s][A
+ 20%|██        | 10/50 [00:06<00:24,  1.65it/s][A
  22%|██▏       | 11/50 [00:06<00:23,  1.66it/s][A
  24%|██▍       | 12/50 [00:07<00:22,  1.66it/s][A
  26%|██▌       | 13/50 [00:07<00:22,  1.66it/s][A
@@ -88,10 +88,10 @@ Generation Configuration:
  90%|█████████ | 45/50 [00:27<00:03,  1.66it/s][A
  92%|█████████▏| 46/50 [00:27<00:02,  1.66it/s][A
  94%|█████████▍| 47/50 [00:28<00:01,  1.66it/s][A
- 96%|█████████▌| 48/50 [00:28<00:01,  1.66it/s][A
+ 96%|█████████▌| 48/50 [00:29<00:01,  1.66it/s][A
  98%|█████████▊| 49/50 [00:29<00:00,  1.66it/s][A
-100%|██████████| 50/50 [00:30<00:00,  1.67it/s][A100%|██████████| 50/50 [00:30<00:00,  1.66it/s]
-Processed prompts: 100%|██████████| 1/1 [00:31<00:00, 31.49s/it]Processed prompts: 100%|██████████| 1/1 [00:31<00:00, 31.49s/it]
-Total generation time: 31.4933 seconds (31493.27 ms)
+100%|██████████| 50/50 [00:30<00:00,  1.66it/s][A100%|██████████| 50/50 [00:30<00:00,  1.66it/s]
+Processed prompts: 100%|██████████| 1/1 [00:31<00:00, 31.73s/it]Processed prompts: 100%|██████████| 1/1 [00:31<00:00, 31.73s/it]
+Total generation time: 31.7275 seconds (31727.48 ms)
 Worker peak GPU memory (reserved): 21234.00 MiB (20.74 GiB)
 Saved generated video to default_r1.mp4

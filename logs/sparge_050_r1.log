@@ -11,20 +11,20 @@ Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vl
 Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
 [aiter] import [module_aiter_core] under /usr/local/lib/python3.12/dist-packages/aiter/jit/module_aiter_core.so
 FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
-[W1206 05:36:43.155054243 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:36655 (errno: 97 - Address family not supported by protocol).
-[W1206 05:36:43.157543106 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:36655 (errno: 97 - Address family not supported by protocol).
-[W1206 05:36:43.159696083 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:36655 (errno: 97 - Address family not supported by protocol).
-Loading weights:   0%|          | 0/242 [00:00<?, ?it/s]W1206 05:36:44.827369  320395 queue_controller.cpp:170] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 827874256 (priority and CU-mask from the descriptor are not preserved)
-Loading weights:   3%|▎         | 8/242 [00:00<00:03, 63.97it/s]Loading weights:  11%|█         | 27/242 [00:00<00:01, 129.12it/s]Loading weights:  17%|█▋        | 42/242 [00:00<00:01, 135.39it/s]Loading weights:  24%|██▍       | 58/242 [00:00<00:01, 138.77it/s]Loading weights:  30%|███       | 73/242 [00:00<00:01, 133.26it/s]Loading weights:  36%|███▌      | 87/242 [00:00<00:01, 129.30it/s]Loading weights:  42%|████▏     | 102/242 [00:00<00:01, 134.61it/s]Loading weights:  48%|████▊     | 117/242 [00:00<00:00, 138.24it/s]Loading weights:  54%|█████▍    | 131/242 [00:00<00:00, 136.32it/s]Loading weights:  61%|██████    | 147/242 [00:01<00:00, 139.04it/s]Loading weights:  67%|██████▋   | 161/242 [00:01<00:00, 138.58it/s]Loading weights:  73%|███████▎  | 177/242 [00:01<00:00, 140.46it/s]Loading weights:  79%|███████▉  | 192/242 [00:01<00:00, 137.67it/s]Loading weights:  86%|████████▌ | 207/242 [00:01<00:00, 130.87it/s]Loading weights:  92%|█████████▏| 222/242 [00:01<00:00, 134.36it/s]Loading weights:  98%|█████████▊| 237/242 [00:01<00:00, 134.58it/s]Loading weights: 100%|██████████| 242/242 [00:02<00:00, 113.83it/s]
+[W1206 11:10:00.838863207 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:48323 (errno: 97 - Address family not supported by protocol).
+[W1206 11:10:00.840907417 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:48323 (errno: 97 - Address family not supported by protocol).
+[W1206 11:10:00.842656409 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:48323 (errno: 97 - Address family not supported by protocol).
+Loading weights:   0%|          | 0/242 [00:00<?, ?it/s]W1206 11:10:01.468460  355826 queue_controller.cpp:170] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 1153437392 (priority and CU-mask from the descriptor are not preserved)
+Loading weights:   4%|▎         | 9/242 [00:00<00:02, 83.59it/s]Loading weights:  12%|█▏        | 29/242 [00:00<00:01, 144.98it/s]Loading weights:  20%|█▉        | 48/242 [00:00<00:01, 158.84it/s]Loading weights:  28%|██▊       | 67/242 [00:00<00:01, 159.05it/s]Loading weights:  36%|███▌      | 87/242 [00:00<00:00, 171.07it/s]Loading weights:  45%|████▍     | 108/242 [00:00<00:00, 174.33it/s]Loading weights:  53%|█████▎    | 128/242 [00:00<00:00, 179.22it/s]Loading weights:  61%|██████    | 147/242 [00:00<00:00, 174.61it/s]Loading weights:  69%|██████▉   | 168/242 [00:00<00:00, 181.80it/s]Loading weights:  78%|███████▊  | 188/242 [00:01<00:00, 179.30it/s]Loading weights:  86%|████████▌ | 207/242 [00:01<00:00, 179.61it/s]Loading weights:  93%|█████████▎| 225/242 [00:01<00:00, 177.01it/s]Loading weights: 100%|██████████| 242/242 [00:01<00:00, 139.61it/s]
 Pipeline declares 'transformer_2' as offloadable but the attribute does not exist or is None
 Multi-thread loading shards:   0% Completed | 0/2 [00:00<?, ?it/s]
-Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  4.53it/s]
-Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  4.53it/s]
+Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  4.48it/s]
+Multi-thread loading shards: 100% Completed | 2/2 [00:00<00:00,  4.48it/s]
 
 Pipeline declares 'transformer_2' as offloadable but the attribute does not exist or is None
 NVML init failed, will use profiling fallback: NVML Shared Library Not Found
 boundary_ratio is required for T2V generation. using default value 0.875
-  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:04<00:04,  4.00s/it]100%|██████████| 2/2 [00:04<00:00,  2.01s/it]
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:03<00:03,  3.83s/it]100%|██████████| 2/2 [00:03<00:00,  1.92s/it]
 
 ============================================================
 Generation Configuration:
@@ -40,13 +40,13 @@ Generation Configuration:
   0%|          | 0/50 [00:00<?, ?it/s][A
   2%|▏         | 1/50 [00:00<00:24,  2.03it/s][A
   4%|▍         | 2/50 [00:00<00:23,  2.03it/s][A
-  6%|▌         | 3/50 [00:01<00:24,  1.94it/s][A
+  6%|▌         | 3/50 [00:01<00:24,  1.93it/s][A
   8%|▊         | 4/50 [00:02<00:23,  1.97it/s][A
  10%|█         | 5/50 [00:02<00:22,  1.99it/s][A
- 12%|█▏        | 6/50 [00:03<00:22,  2.00it/s][A
+ 12%|█▏        | 6/50 [00:03<00:21,  2.00it/s][A
  14%|█▍        | 7/50 [00:03<00:21,  2.01it/s][A
  16%|█▌        | 8/50 [00:04<00:20,  2.01it/s][A
- 18%|█▊        | 9/50 [00:04<00:20,  2.01it/s][A
+ 18%|█▊        | 9/50 [00:04<00:20,  2.02it/s][A
  20%|██        | 10/50 [00:04<00:19,  2.02it/s][A
  22%|██▏       | 11/50 [00:05<00:19,  2.02it/s][A
  24%|██▍       | 12/50 [00:05<00:18,  2.02it/s][A
@@ -69,7 +69,7 @@ Generation Configuration:
  58%|█████▊    | 29/50 [00:14<00:10,  2.02it/s][A
  60%|██████    | 30/50 [00:14<00:09,  2.02it/s][A
  62%|██████▏   | 31/50 [00:15<00:09,  2.02it/s][A
- 64%|██████▍   | 32/50 [00:15<00:08,  2.01it/s][A
+ 64%|██████▍   | 32/50 [00:15<00:08,  2.02it/s][A
  66%|██████▌   | 33/50 [00:16<00:08,  2.01it/s][A
  68%|██████▊   | 34/50 [00:16<00:07,  2.01it/s][A
  70%|███████   | 35/50 [00:17<00:07,  2.01it/s][A
@@ -88,7 +88,7 @@ Generation Configuration:
  96%|█████████▌| 48/50 [00:23<00:00,  2.01it/s][A
  98%|█████████▊| 49/50 [00:24<00:00,  2.01it/s][A
 100%|██████████| 50/50 [00:24<00:00,  2.01it/s][A100%|██████████| 50/50 [00:24<00:00,  2.01it/s]
-Processed prompts: 100%|██████████| 1/1 [00:26<00:00, 26.26s/it]Processed prompts: 100%|██████████| 1/1 [00:26<00:00, 26.26s/it]
-Total generation time: 26.2625 seconds (26262.47 ms)
+Processed prompts: 100%|██████████| 1/1 [00:26<00:00, 26.25s/it]Processed prompts: 100%|██████████| 1/1 [00:26<00:00, 26.25s/it]
+Total generation time: 26.2481 seconds (26248.12 ms)
 Worker peak GPU memory (reserved): 21234.00 MiB (20.74 GiB)
 Saved generated video to sparge_050_r1.mp4

@@ -1,8 +1,8 @@
 #!/bin/bash
 # usage: run.sh <tag> [attention-config-json]   (inside vllm-omni-test-container)
 source /home/user/build-sparge/omni_env.sh
-export LOCAL_KERNELS=kernels-community/ck-sparge-attn=/home/user/build-sparge/hub312_q2/pkg/ck_sparge_attn
-cd /home/user/build-sparge/e2e_q7; export VLLM_LOGGING_LEVEL=DEBUG
+export LOCAL_KERNELS=kernels-community/ck-sparge-attn=/home/user/build-sparge/hub312_q3/pkg/ck_sparge_attn
+cd /home/user/build-sparge/e2e_q8; export VLLM_LOGGING_LEVEL=DEBUG
 extra=(); [ -n "$2" ] && extra=(--diffusion-attention-config "$2")
 { echo "vllm-omni commit: $(git -C /home/user/vllm-omni rev-parse HEAD)"; echo "HIP_VISIBLE_DEVICES=$HIP_VISIBLE_DEVICES"; echo "attention config: ${2:-<none, platform default>}"; } > $1.log
 python3 /home/user/vllm-omni/examples/offline_inference/text_to_video/text_to_video.py \

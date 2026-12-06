@@ -18,8 +18,8 @@ Generated output, not ground truth. All files were produced on one AMD Instinct 
 - `logs/tests_diffusion_attention_*.log`: `pytest tests/diffusion/attention -q` at the head commit and at the base
   commit `4bf204870361fbeea2f49d9a5816e4c7d77fed5f` in the same environment.
 - Kernel under test: `kernels-community/ck-sparge-attn` built from
-  https://github.com/Yanxing-Shi/kernels-community/commit/4dc00634e263f39be85555b045f49fe9893b982e
-  (Composable Kernel sources at ROCm/rocm-libraries commit `d5d848b8e8ed681eee8e2747a26c2ec7131d1457`), loaded
+  https://github.com/Yanxing-Shi/kernels-community/commit/44047a69ba724ecd2f1edd0dd9623794943b8199
+  (Composable Kernel sources at ROCm/rocm-libraries commit `0ee6bd02a7df03b81ea32b9292b30c6284ad929d`), loaded
   through `LOCAL_KERNELS`.
 
 User and host names are rewritten in the logs and scripts.
