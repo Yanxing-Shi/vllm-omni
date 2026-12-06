@@ -1,7 +1,7 @@
 # Evidence for the SPARGE_ATTN ROCm path
 
 Generated output, not ground truth. All files were produced on one AMD Instinct MI355X (gfx950) of a shared
-8-GPU machine at vllm-omni commit `25a111b3d740319a5e833bd54e3742abcbe353c5`.
+8-GPU machine at vllm-omni commit `e6a9a2a081909c56e742969ff0e59bb4155ad079`.
 
 - `*_r1.mp4`, `*_r2.mp4`: `Wan-AI/Wan2.1-T2V-1.3B-Diffusers` (revision `0fad780a534b6463e45facd96134c9f345acfa5b`), prompt "A serene lakeside sunrise with mist over the water.",
   480x832, 81 frames at 24 fps (3.375 s), 50 steps, seed 42, two runs per attention config: `default` (no attention config), `sdpa`
